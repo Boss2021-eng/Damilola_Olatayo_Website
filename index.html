@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Damilola Olatayo — Geospatial Data Scientist &amp; GeoAI Researcher</title>
+<meta name="description" content="Portfolio of Damilola Olatayo: GeoAI, computer vision, spatial equity, and environmental monitoring. First Class Honours in Surveying and Geoinformatics Engineering, University of Lagos.">
+<meta property="og:title" content="Damilola Olatayo — Geospatial Data Scientist & GeoAI Researcher">
+<meta property="og:description" content="Geospatial AI for environmental monitoring and fairer public services. First Class Honours (4.75/5.00), University of Lagos.">
+<meta property="og:type" content="website">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D2229'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%2318A999' stroke-width='3'/%3E%3Cellipse cx='32' cy='32' rx='10' ry='20' fill='none' stroke='%23E9A21B' stroke-width='2.2'/%3E%3Cline x1='12' y1='32' x2='52' y2='32' stroke='%2318A999' stroke-width='2.2'/%3E%3Ccircle cx='32' cy='32' r='4' fill='%23D9482B'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:ital,wght@0,500;0,600;0,700;1,500&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #F3F6F4;
+  --paper-elev: #FFFFFF;
+  --paper-glass: rgba(243, 246, 244, 0.86);
+  --ink: #0F232A;
+  --ink-soft: #263E47;
+  --mute: #4D646B;
+  --teal: #0E6E78;
+  --teal-bright: #169AA8;
+  --line: #CBD7D5;
+  --ochre: #A8740F;
+  --coral: #D9482B;
+  --amber: #E59A17;
+  --blue: #1C6CB0;
+  --shadow-sm: 0 2px 10px rgba(15, 35, 42, 0.05);
+  --shadow-md: 0 12px 32px rgba(15, 35, 42, 0.09);
+  --shadow-lg: 0 20px 50px rgba(15, 35, 42, 0.14);
+  --sans: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
+  --serif: 'Newsreader', Georgia, serif;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  --radius: 6px;
+}
+
+[data-theme="dark"] {
+  --paper: #0A161B;
+  --paper-elev: #11232B;
+  --paper-glass: rgba(10, 22, 27, 0.86);
+  --ink: #ECF3F2;
+  --ink-soft: #CFE0DF;
+  --mute: #92ACB2;
+  --teal: #24B8C7;
+  --teal-bright: #49D6E5;
+  --line: #1E3842;
+  --ochre: #F2B84B;
+  --coral: #F26B4E;
+  --amber: #F5B841;
+  --blue: #58A6FF;
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 1.1rem/1.68 var(--serif);
+  transition: background-color 0.35s ease, color 0.35s ease;
+  overflow-x: hidden;
+}
+
+/* Top Scroll Progress Indicator */
+#scroll-progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, #0B3C5D, #1B998B, #C5D86D, #F4B942, #E4572E, #A4133C);
+  z-index: 100;
+  transition: width 0.08s linear;
+}
+
+a { color: var(--teal); text-decoration-thickness: 1px; text-underline-offset: 3px; transition: color 0.2s ease; }
+a:hover { color: var(--ochre); }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; border-radius: 3px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper-elev); color: var(--ink); padding: 0.6rem 1rem; z-index: 200; border: 2px solid var(--teal); font-family: var(--sans); }
+
+.wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
+
+/* Navigation */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--paper-glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  font: 500 0.94rem var(--sans);
+}
+nav .wrap {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  padding-block: 0.78rem;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-right: auto;
+  font-weight: 700;
+  font-size: 1.02rem;
+  color: var(--ink);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.brand-dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 3px rgba(22, 154, 168, 0.22);
+  animation: pulseDot 2.8s infinite ease-in-out;
+}
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.75; }
+}
+.nav-links {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  overflow-x: auto;
+  white-space: nowrap;
+  scrollbar-width: none;
+}
+.nav-links::-webkit-scrollbar { display: none; }
+.nav-links a {
+  color: var(--ink-soft);
+  text-decoration: none;
+  position: relative;
+  padding: 0.2rem 0;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0; bottom: -2px;
+  width: 100%; height: 2px;
+  background: var(--teal);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.25s ease;
+}
+.nav-links a:hover::after,
+.nav-links a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.nav-links a.active { color: var(--teal); font-weight: 700; }
+
+.theme-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  background: var(--paper-elev);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.36rem 0.78rem;
+  font: 600 0.82rem var(--sans);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  flex-shrink: 0;
+}
+.theme-btn:hover { border-color: var(--teal); transform: translateY(-1px); }
+
+/* Hero Section */
+.hero {
+  position: relative;
+  padding: 5.5rem 0 4.5rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+}
+#map {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.88;
+  -webkit-mask-image: linear-gradient(#000 72%, transparent);
+  mask-image: linear-gradient(#000 72%, transparent);
+  cursor: crosshair;
+}
+.hero .wrap { position: relative; pointer-events: none; }
+.hero .wrap a, .hero .wrap button, .hero .facts, .hero .telemetry-bar { pointer-events: auto; }
+
+.telemetry-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--paper-glass);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.35rem 0.95rem;
+  margin-bottom: 1.4rem;
+  box-shadow: var(--shadow-sm);
+}
+.coord {
+  font: 500 0.82rem var(--mono);
+  color: var(--teal);
+  letter-spacing: 0.02em;
+}
+.crs-pill {
+  font: 500 0.74rem var(--mono);
+  color: var(--mute);
+  padding-left: 0.65rem;
+  border-left: 1px solid var(--line);
+}
+
+h1 {
+  font: 700 clamp(2.35rem, 5.8vw, 4.75rem)/1.05 var(--sans);
+  letter-spacing: -0.025em;
+  max-width: 18ch;
+  text-shadow: 0 2px 22px var(--paper);
+}
+.lead {
+  max-width: 41rem;
+  margin-top: 1.45rem;
+  font-size: 1.24rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+  text-shadow: 0 1px 14px var(--paper);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+  font: 700 0.96rem var(--sans);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.78rem 1.3rem;
+  border: 2px solid var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--paper-glass);
+  border-radius: var(--radius);
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+.btn-primary {
+  background: var(--ink);
+  color: var(--paper);
+}
+.btn:hover {
+  border-color: var(--teal);
+  background: var(--teal);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* KPI Facts Grid */
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin-top: 4rem;
+}
+.fact-card {
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 1.15rem 1.25rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.fact-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.fact-card:nth-child(2) { border-top-color: var(--amber); }
+.fact-card:nth-child(3) { border-top-color: var(--coral); }
+.fact-card:nth-child(4) { border-top-color: var(--blue); }
+.fact-card strong {
+  display: block;
+  font: 700 1.3rem/1.2 var(--sans);
+  color: var(--ink);
+  margin-bottom: 0.3rem;
+}
+.fact-card span {
+  display: block;
+  font: 400 0.95rem/1.45 var(--serif);
+  color: var(--mute);
+}
+
+/* Sections */
+section { padding: 5rem 0 1rem; }
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+.eyebrow {
+  display: block;
+  font: 600 0.8rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--teal);
+  margin-bottom: 0.45rem;
+}
+h2 {
+  font: 700 clamp(1.75rem, 3.4vw, 2.45rem)/1.14 var(--sans);
+  letter-spacing: -0.015em;
+  max-width: 28ch;
+}
+h3 { font: 700 1.24rem/1.3 var(--sans); color: var(--ink); }
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Research Pillars */
+.three {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17.5rem, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+.pillar {
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.pillar:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.pillar:nth-child(2) { border-top-color: var(--coral); }
+.pillar:nth-child(3) { border-top-color: var(--amber); }
+.pillar h3 { margin-bottom: 0.6rem; }
+.pillar p { font-size: 1.02rem; color: var(--mute); }
+
+/* Interactive Filter Bar for Projects */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+.filter-btn {
+  background: var(--paper-elev);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  font: 600 0.85rem var(--sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.filter-btn:hover { border-color: var(--teal); color: var(--teal); }
+.filter-btn.active {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #FFFFFF;
+}
+
+.disclaimer-note {
+  background: var(--paper-elev);
+  border-left: 3px solid var(--ochre);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 0.85rem 1.1rem;
+  font: 400 0.9rem/1.55 var(--sans);
+  color: var(--mute);
+  margin-bottom: 2rem;
+  max-width: 52rem;
+}
+
+/* Project Cards */
+.project-list { display: flex; flex-direction: column; gap: 1.75rem; }
+.project-card {
+  display: grid;
+  grid-template-columns: 14.5rem 1fr;
+  gap: 1.25rem 2.25rem;
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.65rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+}
+.project-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--teal);
+}
+.project-card.hidden { display: none; }
+
+.meta { font: 500 0.92rem/1.5 var(--sans); color: var(--mute); }
+.meta em { display: block; font-style: normal; color: var(--teal); font-weight: 600; margin-top: 0.25rem; }
+.stack-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-top: 0.85rem;
+}
+.stack-tags span {
+  font: 500 0.74rem var(--mono);
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.5rem;
+  border-radius: 4px;
+}
+
+.fig-wrap {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0B1922;
+}
+.fig {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 640 / 260;
+}
+.fig-badge {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+  background: rgba(11, 25, 34, 0.78);
+  color: #E2ECEB;
+  font: 500 0.7rem var(--mono);
+  padding: 0.2rem 0.52rem;
+  border-radius: 4px;
+  backdrop-filter: blur(4px);
+}
+.cap { font: 500 0.8rem var(--sans); color: var(--mute); margin: 0.45rem 0 0.9rem; }
+.project-card p { margin-top: 0.55rem; max-width: 46rem; color: var(--ink-soft); }
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  margin-top: 1rem;
+  font: 700 0.92rem var(--sans);
+}
+.card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-decoration: none;
+}
+.card-links a:hover { text-decoration: underline; }
+
+/* Standard Timeline Rows (Publication, Experience, Education) */
+.row {
+  display: grid;
+  grid-template-columns: 14.5rem 1fr;
+  gap: 0.8rem 2.25rem;
+  padding: 1.65rem 0;
+  border-top: 1px solid var(--line);
+}
+.row:last-child { border-bottom: 1px solid var(--line); }
+.row p { margin-top: 0.45rem; max-width: 46rem; color: var(--ink-soft); }
+.citation-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1rem;
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--teal);
+  border-radius: 4px;
+  font: 400 0.92rem/1.55 var(--mono);
+  color: var(--ink-soft);
+}
+.copy-cite-btn {
+  margin-top: 0.65rem;
+  background: var(--paper-elev);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.35rem 0.75rem;
+  font: 600 0.82rem var(--sans);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.copy-cite-btn:hover { border-color: var(--teal); color: var(--teal); }
+
+/* Honours & Certifications */
+.cols-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
+  gap: 2.25rem;
+  margin-top: 2.25rem;
+}
+.panel-box {
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+}
+.panel-box h3 { margin-bottom: 0.9rem; }
+ul.plain { list-style: none; padding: 0; }
+ul.plain li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+ul.plain li:last-child { border-bottom: 1px solid var(--line); }
+ul.plain span {
+  color: var(--mute);
+  font: 500 0.84rem var(--mono);
+  flex-shrink: 0;
+}
+
+/* Skills Matrix */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16.5rem, 1fr));
+  gap: 1.25rem;
+}
+.skill-card {
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-sm);
+}
+.skill-card h3 {
+  font-size: 1.05rem;
+  color: var(--teal);
+  margin-bottom: 0.75rem;
+}
+.pill-cloud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.pill-cloud span {
+  font: 500 0.84rem var(--sans);
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+  padding: 0.25rem 0.62rem;
+  border-radius: 4px;
+}
+.service-note {
+  margin-top: 1.5rem;
+  padding: 1.1rem 1.3rem;
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--mute);
+  font-size: 1rem;
+}
+
+/* Footer */
+footer {
+  position: relative;
+  overflow: hidden;
+  margin-top: 5.5rem;
+  background: #0B1B21;
+  color: #DDE7E5;
+  padding: 4.5rem 0 3.25rem;
+}
+footer h2 { color: #FFFFFF; }
+footer a { color: #67DCE8; }
+footer a:hover { color: #F5B841; }
+footer .big {
+  font: 700 clamp(1.35rem, 3.2vw, 2.15rem) var(--sans);
+  word-break: break-word;
+  margin-top: 0.5rem;
+}
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+  font: 600 1rem var(--sans);
+}
+footer small {
+  display: block;
+  margin-top: 3rem;
+  color: #8CA3A7;
+  font: 500 0.88rem var(--sans);
+}
+#map2 {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.55;
+}
+footer .wrap { position: relative; }
+
+@media (max-width: 760px) {
+  .project-card, .row { grid-template-columns: 1fr; gap: 0.6rem; }
+  .hero { padding-top: 4rem; }
+  .crs-pill { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .brand-dot { animation: none; }
+}
+@media print {
+  nav, #map, #map2, #scroll-progress, .theme-btn, .filter-bar, .copy-cite-btn { display: none !important; }
+  body { background: #FFFFFF; color: #000000; }
+}
+</style>
+</head>
+<body>
+<div id="scroll-progress" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+
+<nav aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#"><span class="brand-dot" aria-hidden="true"></span>Damilola Olatayo</a>
+    <div class="nav-links">
+      <a href="#research">Research</a>
+      <a href="#projects">Projects</a>
+      <a href="#publication">Publication</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="theme-btn" id="theme-toggle" type="button" aria-label="Toggle dark or light theme">
+      <span id="theme-icon" aria-hidden="true">◐</span>
+      <span id="theme-label">Dark</span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <div class="telemetry-bar">
+      <p class="coord" id="coord" aria-live="polite">6.5244° N, 3.3792° E · Lagos, Nigeria</p>
+      <span class="crs-pill">EPSG:32631 · Interactive Contour Field</span>
+    </div>
+    <h1>Geospatial AI for environmental monitoring and fairer public services</h1>
+    <p class="lead">I am a geospatial data analyst and scientist from Lagos. I build computer vision and spatial analysis workflows that show where people and environments are under pressure, and I am looking for a graduate programme where I can take that work into research.</p>
+    <div class="cta">
+      <a class="btn btn-primary" href="assets/Damilola_Olatayo_CV.pdf">Download CV (PDF)</a>
+      <a class="btn" href="#projects">Explore Projects</a>
+      <a class="btn" href="mailto:Olatayo80@gmail.com">Olatayo80@gmail.com</a>
+    </div>
+    <div class="facts">
+      <div class="fact-card reveal">
+        <strong>First Class Honours</strong>
+        <span>BSc Surveying &amp; Geoinformatics Engineering, CGPA 4.75 / 5.00</span>
+      </div>
+      <div class="fact-card reveal">
+        <strong>Best Graduating Student</strong>
+        <span>HOD's Prize &amp; Kukoyi Geodesy Prize, University of Lagos (2022)</span>
+      </div>
+      <div class="fact-card reveal">
+        <strong>Published &amp; Presented</strong>
+        <span>3rd Intercontinental Geoinformation Days (IGD), Mersin, 2021</span>
+      </div>
+      <div class="fact-card reveal">
+        <strong>14 Applied Labs &amp; Projects</strong>
+        <span>WorldQuant University, GeoDev Nigeria, fintech &amp; computer vision</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="wrap">
+  <section id="research" class="reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">01 / Focus Areas</span>
+        <h2>Research interests</h2>
+      </div>
+    </div>
+    <p style="max-width:46rem;color:var(--ink-soft)">My work sits where geospatial intelligence meets artificial intelligence. I apply machine learning and deep learning to environmental impact assessment and monitoring, and I care most about methods that a planner, a regulator, or a field team can actually use.</p>
+    <div class="three">
+      <div class="pillar">
+        <h3>GeoAI and computer vision</h3>
+        <p>Object detection with YOLOv3, YOLOv8, and YOLOv12, image classification with ResNet and PyTorch, and real-time radiometric and geometric image analysis—from my undergraduate thesis through to a deployed farm security tool.</p>
+      </div>
+      <div class="pillar">
+        <h3>Environmental monitoring</h3>
+        <p>Air quality forecasting for Nairobi, flood forecast modelling for Lagos, and earthquake damage assessment for Nepal, built on spatial databases, remote sensing workflows, and predictive models.</p>
+      </div>
+      <div class="pillar">
+        <h3>Spatial equity and access</h3>
+        <p>Nearest-facility and ward-level healthcare accessibility analysis across Lagos, plus network-based route planning for census wards so that public resources reach underserved communities first.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">02 / Applied Work</span>
+        <h2>Selected projects</h2>
+      </div>
+    </div>
+
+    <div class="filter-bar" role="group" aria-label="Filter projects by domain">
+      <button class="filter-btn active" data-filter="all" type="button">All Projects (5)</button>
+      <button class="filter-btn" data-filter="gis" type="button">Spatial Analysis &amp; GIS</button>
+      <button class="filter-btn" data-filter="cv" type="button">Computer Vision &amp; AI</button>
+      <button class="filter-btn" data-filter="env" type="button">Environmental &amp; Risk</button>
+    </div>
+
+    <p class="disclaimer-note"><strong>About the visuals:</strong> The interactive graphics in this section are illustrative visualisations rendered live on HTML5 Canvas to represent the spatial analysis and machine learning methods used in each project. Actual project notebooks, code, and outputs are available via the linked GitHub repositories and live apps.</p>
+
+    <div class="project-list">
+      <article class="project-card reveal" data-tags="gis env">
+        <div class="meta">
+          GeoDev, Nigeria
+          <em>2026 · QGIS, Python, GeoPandas</em>
+          <div class="stack-tags">
+            <span>GeoPandas</span><span>Shapely</span><span>QGIS</span><span>Pandas</span>
+          </div>
+        </div>
+        <div>
+          <div class="fig-wrap">
+            <canvas class="fig" data-t="choro" width="640" height="260" role="img" aria-label="Illustration: Colour coded map of facility burden by area, with facility points"></canvas>
+            <span class="fig-badge">Animated Spatial Burden</span>
+          </div>
+          <p class="cap">Illustrative canvas graphic representing facility burden ratios across administrative polygons.</p>
+          <h3>Healthcare access across Lagos</h3>
+          <p>Analysed 2,320 healthcare facilities across the 20 Lagos LGAs to measure spatial inequity against population distribution. Ajeromi-Ifelodun, Ibeju-Lekki, and Epe emerged as the most overburdened areas. Automated ward and LGA area calculations in Python (3,622.1 km² mapped) and ran nearest-facility distance and ward-coverage analysis to give policymakers clear, evidence-based priorities.</p>
+          <div class="card-links">
+            <a href="https://github.com/Boss2021-eng/Geo-Dev-Lab/blob/main/Week%204/04.month-1-summary.md" target="_blank" rel="noopener">View Month-1 Summary ↗</a>
+            <a href="https://github.com/Boss2021-eng/Geo-Dev-Lab/tree/main" target="_blank" rel="noopener">Explore Repository ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-tags="cv">
+        <div class="meta">
+          Personal project
+          <em>YOLOv8, YOLOv12, Streamlit</em>
+          <div class="stack-tags">
+            <span>YOLOv8</span><span>YOLOv12</span><span>Streamlit</span><span>PyTorch</span>
+          </div>
+        </div>
+        <div>
+          <div class="fig-wrap">
+            <canvas class="fig" data-t="detect" width="640" height="260" role="img" aria-label="Illustration: Aerial farm image with labelled detection boxes"></canvas>
+            <span class="fig-badge">Animated Object Detection</span>
+          </div>
+          <p class="cap">Illustrative canvas graphic representing real-time bounding-box detection and confidence scoring.</p>
+          <h3>Farm invasion detection</h3>
+          <p>A deployed farm security tool that detects and classifies intrusion objects in imagery, supports interactive confidence thresholding, and exports annotated visual results through a web-based Streamlit interface.</p>
+          <div class="card-links">
+            <a href="https://farmintrusion-5isujh7x227c6fjbop8emh.streamlit.app/" target="_blank" rel="noopener">Launch Live Streamlit App ↗</a>
+            <a href="https://github.com/Boss2021-eng" target="_blank" rel="noopener">GitHub Profile ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-tags="cv env gis">
+        <div class="meta">
+          WorldQuant University
+          <em>Dec 2024 to Jun 2026</em>
+          <div class="stack-tags">
+            <span>PyTorch</span><span>scikit-learn</span><span>PyMongo</span><span>SQLite</span>
+          </div>
+        </div>
+        <div>
+          <div class="fig-wrap">
+            <canvas class="fig" data-t="heat" width="640" height="260" role="img" aria-label="Illustration: Heat map of modelled air pollution with sensor points"></canvas>
+            <span class="fig-badge">Animated Sensor Kernel</span>
+          </div>
+          <p class="cap">Illustrative canvas graphic representing continuous spatial interpolation from sensor stations.</p>
+          <h3>Applied data science and computer vision labs</h3>
+          <p>Completed 14 end-to-end projects across environmental modelling, geospatial analytics, computer vision, and finance—including air quality forecasting for Nairobi (PyMongo, pandas), earthquake building damage assessment for Nepal (SQLite), crop disease detection (PyTorch), wildlife detection with neural networks, traffic monitoring with YOLO, and housing price modelling in Mexico (scikit-learn).</p>
+          <div class="card-links">
+            <a href="https://www.credly.com/badges/3cbbbf7f-519c-419e-928b-1b59d5b31309/public_url" target="_blank" rel="noopener">Applied Data Science Badge ↗</a>
+            <a href="https://www.credly.com/badges/b57aa18d-4294-40f4-93b4-df9f0f7ee645/public_url" target="_blank" rel="noopener">Computer Vision Badge ↗</a>
+            <a href="https://github.com/Boss2021-eng" target="_blank" rel="noopener">View Projects on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-tags="gis">
+        <div class="meta">
+          Nairagram, Lagos
+          <em>Power BI, Python, SQL</em>
+          <div class="stack-tags">
+            <span>Power BI</span><span>Python</span><span>SQL</span><span>Spatial BI</span>
+          </div>
+        </div>
+        <div>
+          <div class="fig-wrap">
+            <canvas class="fig" data-t="flow" width="640" height="260" role="img" aria-label="Illustration: Flow lines from one hub to many destinations"></canvas>
+            <span class="fig-badge">Animated Corridor Flows</span>
+          </div>
+          <p class="cap">Illustrative canvas graphic representing cross-border corridor flow vectors and settlement hubs.</p>
+          <h3>Mapping cross-border payment flows</h3>
+          <p>Designed and deployed interactive choropleth and flow map dashboards covering cross-border transactions across more than 35 African countries, alongside EUR, GBP, and USD settlement corridors. Applied Python and SQL to detect anomalies and corridor delays while sustaining over 90% SLA processing performance.</p>
+        </div>
+      </article>
+
+      <article class="project-card reveal" data-tags="env gis">
+        <div class="meta">
+          HNG11 Internship
+          <em>May to Sep 2024</em>
+          <div class="stack-tags">
+            <span>Predictive ML</span><span>Risk Modelling</span><span>Python</span>
+          </div>
+        </div>
+        <div>
+          <div class="fig-wrap">
+            <canvas class="fig" data-t="flood" width="640" height="260" role="img" aria-label="Illustration: Terrain map with modelled flood depth in blue"></canvas>
+            <span class="fig-badge">Animated Flood Surge</span>
+          </div>
+          <p class="cap">Illustrative canvas graphic representing terrain-driven flood inundation modelling.</p>
+          <h3>Flood forecast modelling for Lagos</h3>
+          <p>Developed predictive flood forecast models to support environmental risk assessment and early warning in Lagos, where seasonal urban flooding poses a recurring public safety and infrastructure challenge.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="publication" class="reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">03 / Peer-Reviewed Output</span>
+        <h2>Research and publication</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">
+        University of Lagos
+        <em>Research Assistant · Jan 2020 to Nov 2021</em>
+      </div>
+      <div>
+        <h3>Real-time image properties display</h3>
+        <p>Supervised by Prof. J. B. Olaleye, I designed and implemented a real-time image property analysis system in MATLAB and Python for automated extraction of radiometric and geometric image features. I also benchmarked traffic detection algorithms under varying lighting and occlusion conditions, reviewed the YOLOv3 architecture for geospatial deployment, and performed network-based route analysis for census ward planning across Nigerian LGAs.</p>
+        <div class="citation-box" id="citation-text">Olaleye, J. B., Alabi, A. O., Alademomi, A. S., Olatayo, D. E., &amp; Salami, T. J. (2021). Development of a user-friendly program: “Real-time image properties display.” 3rd Intercontinental Geoinformation Days (IGD), 109–112. Mersin, Turkey.</div>
+        <button class="copy-cite-btn" id="copy-cite" type="button">Copy Citation</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">04 / Career Track</span>
+        <h2>Experience</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Oct 2025 to present<em>Nairagram, Lagos</em></div>
+      <div>
+        <h3>Data Analyst &amp; Senior Business Intelligence Associate</h3>
+        <p>Design and deploy interactive geospatial maps and dashboards communicating spatial and corridor patterns to non-technical stakeholders; apply Python and SQL to detect trends and anomalies in location-based payment datasets.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Aug 2026 to present<em>GeoDev, Nigeria</em></div>
+      <div>
+        <h3>Geospatial Trainee (Cohort One)</h3>
+        <p>Execute applied geospatial projects in QGIS and Python (Pandas, GeoPandas, Shapely) covering Lagos healthcare facility burden ratios, ward-level coverage, and administrative area computations across Lagos and Ibadan North.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Dec 2024 to Aug 2025<em>GetThere Tutoring, Remote</em></div>
+      <div>
+        <h3>Mathematics and Programming Tutor</h3>
+        <p>Taught Python programming (data structures, algorithms, automation) and mathematics/statistics, authoring practical instructional materials on data cleaning and visualisation with Pandas and Matplotlib.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Mar 2023 to Apr 2024<em>OSBU Systems Limited, Lagos</em></div>
+      <div>
+        <h3>Project Analyst</h3>
+        <p>Tracked KPIs and analysed project delivery datasets in Excel and MS Project to identify timeline risks early and produce structured performance reports for project managers.</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">2019 to 2022<em>BDD Consults &amp; Zuri Team Inc</em></div>
+      <div>
+        <h3>Geomatics Intern &amp; Full Stack Developer Intern</h3>
+        <p>Executed traversing, levelling, as-built surveys, and building setting-out using total stations, electronic levels, and theodolites at BDD Consults (2019); built responsive HTML/CSS/JavaScript and Python/Django web applications during the I4G × Zuri Team Cohort 1 internship (2022).</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">05 / Credentials</span>
+        <h2>Education, honours and certification</h2>
+      </div>
+    </div>
+    <div class="row">
+      <div class="meta">Jan 2016 to Nov 2021<em>University of Lagos, Akoka</em></div>
+      <div>
+        <h3>BSc Surveying and Geoinformatics Engineering, First Class Honours</h3>
+        <p>CGPA <strong>4.75 / 5.00</strong>. Served for five years as an academic tutor in engineering mathematics, physics, and survey coursework. Thesis: <em>Development of a user-friendly program for real-time display of image properties using MATLAB and Python</em> (manuscript in preparation for journal submission).</p>
+      </div>
+    </div>
+
+    <div class="cols-grid">
+      <div class="panel-box">
+        <h3>Honours and awards</h3>
+        <ul class="plain">
+          <li>HOD's Prize — Best Graduating Student<span>2022</span></li>
+          <li>Best Student in Geodesy (Late Surv. O. Adekunle Kukoyi Prize)<span>2022</span></li>
+          <li>Celelag Award of Excellence<span>2022</span></li>
+          <li>Fugro Nigeria Limited Scholarship (Best Student 2019/2020)<span>2019, 2022</span></li>
+          <li>University of Lagos Endowment Scholarship<span>2017–2022</span></li>
+          <li>Lagos State Scholarship<span>2018–2019</span></li>
+        </ul>
+      </div>
+
+      <div class="panel-box">
+        <h3>Training and verified credentials</h3>
+        <ul class="plain">
+          <li><a href="certificates/The Power of Where_ Communicating with Maps_Certificate_12092026.pdf">The Power of Where: Communicating with Maps (Esri)</a><span>Dec 2026</span></li>
+          <li><a href="certificates/Spatial Data Science_ The New Frontier in Analytics_Certificate_11092026.pdf">Spatial Data Science: New Frontier in Analytics (Esri)</a><span>Nov 2026</span></li>
+          <li><a href="certificates/Make an Impact with Enterprise GIS_Certificate_10282026.pdf">Make an Impact with Enterprise GIS (Esri)</a><span>Oct 2026</span></li>
+          <li><a href="certificates/The ArcGIS Imagery MOOC_ Foundations and Frontiers_Certificate_10202026.pdf">ArcGIS Imagery MOOC: Foundations &amp; Frontiers (Esri)</a><span>Oct 2026</span></li>
+          <li><a href="certificates/ESRI MOOC_Cartography.pdf">Cartography MOOC (Esri)</a><span>2020</span></li>
+          <li><a href="https://learn.microsoft.com/api/credentials/share/en-gb/DamilolaOlatayo-9124/75BECB52989837D6?sharingId=6FF19DA569912E0C" target="_blank" rel="noopener">Microsoft Certified: Power BI Data Analyst (PL-300) ↗</a><span>2026</span></li>
+          <li><a href="https://learn.microsoft.com/api/credentials/share/en-us/DamilolaOlatayo-9124/1F23DC0409143EA0?sharingId=6FF19DA569912E0C" target="_blank" rel="noopener">Microsoft Certified: Fabric Analytics Associate (DP-600) ↗</a><span>2026</span></li>
+          <li><a href="https://www.credly.com/badges/3cbbbf7f-519c-419e-928b-1b59d5b31309/public_url" target="_blank" rel="noopener">WorldQuant University: Applied Data Science Lab ↗</a><span>2026</span></li>
+          <li><a href="https://www.credly.com/badges/b57aa18d-4294-40f4-93b4-df9f0f7ee645/public_url" target="_blank" rel="noopener">WorldQuant University: Computer Vision Lab ↗</a><span>2026</span></li>
+          <li><a href="https://courses.skillsbuild.skillsnetwork.site/certificates/1d60addb1e6f41218cde1cf4e9653275" target="_blank" rel="noopener">IBM: Machine Learning with Python (ML0101EN) ↗</a><span>2025</span></li>
+          <li><a href="https://courses.skillsbuild.skillsnetwork.site/certificates/46ff682b09624fd398c4131454319e5f" target="_blank" rel="noopener">IBM: Data Visualization with Python (DV0101EN) ↗</a><span>2025</span></li>
+          <li><a href="https://waiting.zuriboard.com/certificate/verify/5/i4g0008930a6" target="_blank" rel="noopener">I4G × Zuri Team: Full Stack Development ↗</a><span>2022</span></li>
+          <li><a href="certificates/Datascience certificate.pdf">Stellenbosch University: Data Science &amp; Comp. Thinking</a><span>2021</span></li>
+        </ul>
+        <p class="cap" style="margin-top:0.85rem">External verification links open directly on Microsoft Learn, Credly, IBM SkillsBuild, and ZuriBoard. Drop your local PDF copies into <code>certificates/</code> when hosting on GitHub Pages.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">06 / Technical Toolkit</span>
+        <h2>Skills &amp; community</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>GIS &amp; Remote Sensing</h3>
+        <div class="pill-cloud">
+          <span>ArcGIS Pro</span><span>ArcGIS Online</span><span>QGIS</span><span>Google Earth Pro</span><span>ENVI</span><span>Global Mapper</span><span>AutoCAD</span><span>GeoPandas</span><span>Shapely</span><span>Fiona</span><span>Rasterio</span><span>GDAL</span><span>ArcPy</span><span>Folium</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Machine Learning &amp; GeoAI</h3>
+        <div class="pill-cloud">
+          <span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>YOLOv3 / v8 / v12</span><span>ResNet</span><span>Transfer Learning</span><span>Stable Diffusion (LoRA)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data &amp; Visualisation</h3>
+        <div class="pill-cloud">
+          <span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Power BI</span><span>Microsoft Fabric</span><span>Streamlit</span><span>Dash</span><span>SQL / MySQL</span><span>Excel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Software &amp; Field Surveying</h3>
+        <div class="pill-cloud">
+          <span>FastAPI</span><span>MATLAB</span><span>JavaScript</span><span>Node.js</span><span>Django</span><span>HTML / CSS</span><span>Total Station</span><span>Electronic Levelling</span><span>Traversing</span>
+        </div>
+      </div>
+    </div>
+    <div class="service-note">
+      <strong>Leadership &amp; Memberships:</strong> Member of <strong>Data Science Nigeria (DSN)</strong> and the <strong>Young Surveyors Network (YSN)</strong>. Assistant facilitator for a YSN time-series forecasting training programme (2021); Sunday School teacher (since 2012) and Youth Secretary (since 2017) at Celestial Church of Christ, Abiodun Parish.
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <canvas id="map2" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <span class="eyebrow" style="color:#67DCE8">07 / Collaboration &amp; Graduate Research</span>
+    <h2>Let's talk about research</h2>
+    <p class="big"><a href="mailto:Olatayo80@gmail.com">Olatayo80@gmail.com</a></p>
+    <div class="footer-links">
+      <a href="https://www.linkedin.com/in/damilola-olatayo-57ba93135" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://github.com/Boss2021-eng" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="assets/Damilola_Olatayo_CV.pdf">Curriculum Vitae (PDF)</a>
+    </div>
+    <small>© 2026 Damilola Olatayo · Surveying &amp; Geoinformatics Engineering, GeoAI &amp; Spatial Data Science · Based in Lagos, Nigeria.</small>
+  </div>
+</footer>
+
+<script>
+(() => {
+  /* Theme Switcher with localStorage persistence */
+  const root = document.documentElement;
+  const themeBtn = document.getElementById('theme-toggle');
+  const themeLabel = document.getElementById('theme-label');
+  const savedTheme = localStorage.getItem('geo-portfolio-theme');
+  if (savedTheme === 'dark' || savedTheme === 'light') {
+    root.setAttribute('data-theme', savedTheme);
+    themeLabel.textContent = savedTheme === 'dark' ? 'Light' : 'Dark';
+  }
+  themeBtn.addEventListener('click', () => {
+    const next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    localStorage.setItem('geo-portfolio-theme', next);
+    themeLabel.textContent = next === 'dark' ? 'Light' : 'Dark';
+    renderHero();
+    renderFooter();
+  });
+
+  /* Top Scroll Progress & Active Section Highlight */
+  const progressBar = document.getElementById('scroll-progress');
+  const navAnchors = [...document.querySelectorAll('.nav-links a')];
+  const sections = navAnchors.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  function onScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + '%';
+
+    let currentId = '';
+    for (const sec of sections) {
+      if (scrollTop >= sec.offsetTop - 140) currentId = '#' + sec.id;
+    }
+    navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === currentId));
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* IntersectionObserver Scroll Reveal */
+  const reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => obs.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('visible'));
+  }
+
+  /* Project Filter Pills */
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const projectCards = document.querySelectorAll('.project-card');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      projectCards.forEach(card => {
+        const tags = card.dataset.tags || '';
+        const show = filter === 'all' || tags.split(' ').includes(filter);
+        card.classList.toggle('hidden', !show);
+      });
+    });
+  });
+
+  /* Copy Citation Button */
+  const copyBtn = document.getElementById('copy-cite');
+  const citeBox = document.getElementById('citation-text');
+  if (copyBtn && citeBox) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citeBox.textContent.trim());
+        copyBtn.textContent = 'Citation Copied ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copy Citation'; }, 2200);
+      } catch {
+        copyBtn.textContent = 'Select & Ctrl+C';
+      }
+    });
+  }
+
+  /* Cartographic Viridis/Magma-inspired Elevation & Contour Field */
+  const R = [[11,60,93],[27,153,139],[197,216,109],[244,185,66],[228,87,46],[164,19,60]];
+  const ramp = (t, a = 1) => {
+    t = Math.max(0, Math.min(0.999, t)) * (R.length - 1);
+    const i = t | 0, u = t - i, p = R[i], q = R[i + 1];
+    return `rgba(${p.map((v, k) => (v + (q[k] - v) * u) | 0)},${a})`;
+  };
+  const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+  const g = (x, y, s) => Math.sin(x * 0.011 + s) * Math.cos(y * 0.014 + s * 0.5) + 0.5 * Math.sin((x + y) * 0.007 + s * 2);
+  const T = [, [3,2], [2,1], [3,1], [0,1], [3,0,2,1], [0,2], [3,0], [3,0], [0,2], [0,1,3,2], [0,1], [3,1], [2,1], [3,2]];
+
+  function fit(c) {
+    const r = c.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+    c.width = r.width * d;
+    c.height = r.height * d;
+    const x = c.getContext('2d');
+    x.setTransform(d, 0, 0, d, 0, 0);
+    return [x, r.width, r.height];
+  }
+
+  function land(x, W, H, fn, lo, hi, fa, la) {
+    const S = 13, C = Math.ceil(W / S), Rw = Math.ceil(H / S), f = [];
+    x.clearRect(0, 0, W, H);
+    for (let j = 0; j <= Rw; j++) {
+      f[j] = [];
+      for (let i = 0; i <= C; i++) f[j][i] = fn(i * S, j * S);
+    }
+    for (let j = 0; j < Rw; j++) {
+      for (let i = 0; i < C; i++) {
+        x.fillStyle = ramp((f[j][i] - lo) / (hi - lo), fa);
+        x.fillRect(i * S, j * S, S + 0.5, S + 0.5);
+      }
+    }
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const strokeRGB = isDark ? '220,240,242' : '16,36,43';
+    for (let k = 0; lo + k * 0.3 < hi; k++) {
+      const L = lo + k * 0.3;
+      x.beginPath();
+      x.strokeStyle = `rgba(${strokeRGB},${k % 4 ? la * 0.45 : la})`;
+      x.lineWidth = k % 4 ? 0.75 : 1.3;
+      for (let j = 0; j < Rw; j++) {
+        for (let i = 0; i < C; i++) {
+          const a = f[j][i], b = f[j][i+1], c = f[j+1][i+1], d = f[j+1][i];
+          const s = T[(a > L ? 8 : 0) + (b > L ? 4 : 0) + (c > L ? 2 : 0) + (d > L ? 1 : 0)];
+          if (!s) continue;
+          const p = e => e == 0 ? [i + (L - a) / (b - a), j] : e == 1 ? [i + 1, j + (L - b) / (c - b)] : e == 2 ? [i + (L - d) / (c - d), j + 1] : [i, j + (L - a) / (d - a)];
+          for (let q = 0; q < s.length; q += 2) {
+            const u = p(s[q]), v = p(s[q + 1]);
+            x.moveTo(u[0] * S, u[1] * S);
+            x.lineTo(v[0] * S, v[1] * S);
+          }
+        }
+      }
+      x.stroke();
+    }
+  }
+
+  const hc = document.getElementById('map');
+  const out = document.getElementById('coord');
+  const home = out.textContent;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let mx = 0.72, my = 0.35, targetMx = 0.72, targetMy = 0.35, phase = 0;
+
+  function renderHero() {
+    const [x, W, H] = fit(hc);
+    if (!W || !H) return;
+    land(x, W, H, (px, py) => {
+      const dx = px - mx * W, dy = py - my * H;
+      return g(px, py, 1 + phase) + 1.25 * Math.exp(-(dx * dx + dy * dy) / 115000);
+    }, -1.6, 2.6, 0.55, 0.34);
+  }
+
+  function renderFooter() {
+    const c = document.getElementById('map2');
+    const [x, W, H] = fit(c);
+    if (!W || !H) return;
+    land(x, W, H, (px, py) => g(px * 0.7, py * 0.7, 4), -1.5, 1.5, 0.78, 0.25);
+  }
+
+  /* Continuous Subtle Animation Loop for Hero & Project Visuals */
+  const figCanvases = [...document.querySelectorAll('.fig')];
+  const heatBlobs = (() => {
+    const r = rnd(19), arr = [];
+    for (let n = 0; n < 14; n++) arr.push([r() * 640, r() * 260, 32 + r() * 68, 0.45 + r() * 0.85, r() * 6.28]);
+    return arr;
+  })();
+  const heatSensors = (() => {
+    const r = rnd(42), arr = [];
+    for (let n = 0; n < 9; n++) arr.push([40 + r() * 560, 30 + r() * 200]);
+    return arr;
+  })();
+  const choroPts = (() => {
+    const r = rnd(7), arr = [];
+    for (let n = 0; n < 130; n++) arr.push([r() * 640, r() * 260]);
+    return arr;
+  })();
+  const flowArcs = (() => {
+    const r = rnd(11), arr = [];
+    for (let n = 0; n < 40; n++) arr.push([640 * (0.45 + r() * 0.52), 20 + r() * 220, n / 40, 1 + r() * 1.8, r()]);
+    return arr;
+  })();
+
+  function drawFigs(tSec) {
+    const w = 640, h = 260;
+    figCanvases.forEach(c => {
+      const x = c.getContext('2d');
+      const type = c.dataset.t;
+
+      if (type === 'choro') {
+        for (let j = 0; j < h / 16; j++) {
+          for (let i = 0; i < w / 16; i++) {
+            x.fillStyle = ramp((g(i * 21, j * 21, 3 + Math.sin(tSec * 0.5) * 0.2) + 1.5) / 3);
+            x.fillRect(i * 16, j * 16, 16, 16);
+          }
+        }
+        x.strokeStyle = 'rgba(255,255,255,0.28)';
+        x.lineWidth = 1;
+        for (let i = 0; i < w; i += 64) x.strokeRect(i, 0, 64, h);
+        const pulse = 2.1 + Math.sin(tSec * 2.5) * 0.55;
+        choroPts.forEach(([px, py]) => {
+          x.beginPath();
+          x.arc(px, py, pulse, 0, 6.283);
+          x.fillStyle = 'rgba(255,255,255,0.92)';
+          x.fill();
+        });
+        x.fillStyle = 'rgba(11,25,34,0.75)';
+        x.fillRect(10, h - 44, 146, 34);
+        for (let i = 0; i < 120; i++) {
+          x.fillStyle = ramp(i / 120);
+          x.fillRect(18 + i, h - 22, 1.2, 8);
+        }
+        x.fillStyle = '#fff';
+        x.font = '600 10px sans-serif';
+        x.fillText('lower burden', 18, h - 28);
+        x.fillText('higher', 106, h - 28);
+      }
+
+      if (type === 'detect') {
+        const r = rnd(7);
+        for (let j = 0; j < h / 6; j++) {
+          for (let i = 0; i < w / 6; i++) {
+            const b = (i * 6 % 48 < 24) ? 0 : 1;
+            x.fillStyle = `hsl(${92 + r() * 34},${48 + b * 12}%,${20 + b * 9 + r() * 10}%)`;
+            x.fillRect(i * 6, j * 6, 6, 6);
+          }
+        }
+        // Subtle scanning telemetry line
+        const scanX = ((tSec * 95) % (w + 40)) - 20;
+        x.strokeStyle = 'rgba(53, 208, 224, 0.35)';
+        x.lineWidth = 2;
+        x.beginPath();
+        x.moveTo(scanX, 0);
+        x.lineTo(scanX, h);
+        x.stroke();
+
+        const boxes = [
+          [70 + Math.sin(tSec * 1.4) * 5, 80, 72, 110, '#FF5A36', 'person 0.91'],
+          [260, 120 + Math.cos(tSec * 1.2) * 4, 122, 70, '#FFC233', 'cattle 0.87'],
+          [470 - Math.sin(tSec * 1.1) * 6, 60, 112, 62, '#35D0E0', 'vehicle 0.79']
+        ];
+        boxes.forEach(([a, b, bw, bh, col, label]) => {
+          x.fillStyle = 'rgba(15,15,15,0.6)';
+          x.beginPath();
+          x.ellipse(a + bw / 2, b + bh / 2, bw / 2.6, bh / 2.6, 0, 0, 6.283);
+          x.fill();
+          x.strokeStyle = col;
+          x.lineWidth = 2.5;
+          x.strokeRect(a, b, bw, bh);
+          x.font = '600 12px monospace';
+          const m = x.measureText(label).width + 10;
+          x.fillStyle = col;
+          x.fillRect(a, b - 19, m, 19);
+          x.fillStyle = '#10242B';
+          x.fillText(label, a + 5, b - 5);
+        });
+      }
+
+      if (type === 'heat') {
+        for (let j = 0; j < h / 8; j++) {
+          for (let i = 0; i < w / 8; i++) {
+            let v = 0;
+            const px = i * 8, py = j * 8;
+            for (let b = 0; b < heatBlobs.length; b++) {
+              const [bx, by, s, k, ph] = heatBlobs[b];
+              const modK = k * (0.85 + 0.18 * Math.sin(tSec * 1.5 + ph));
+              const dx = px - bx, dy = py - by;
+              v += modK * Math.exp(-(dx * dx + dy * dy) / (2 * s * s));
+            }
+            x.fillStyle = ramp(v * 0.85);
+            x.fillRect(px, py, 8, 8);
+          }
+        }
+        heatSensors.forEach(([sx, sy]) => {
+          x.beginPath();
+          x.arc(sx, sy, 6, 0, 6.283);
+          x.strokeStyle = '#fff';
+          x.lineWidth = 2;
+          x.stroke();
+          x.fillStyle = '#10242B';
+          x.beginPath();
+          x.arc(sx, sy, 2.5, 0, 6.283);
+          x.fill();
+        });
+      }
+
+      if (type === 'flow') {
+        x.fillStyle = '#0A1A2A';
+        x.fillRect(0, 0, w, h);
+        const r = rnd(31);
+        for (let n = 0; n < 220; n++) {
+          x.fillStyle = 'rgba(255,255,255,0.12)';
+          x.fillRect(r() * w, r() * h, 2, 2);
+        }
+        const hx = w * 0.28, hy = h * 0.58;
+        x.globalCompositeOperation = 'lighter';
+        flowArcs.forEach(([ax, ay, ratio, lw, offset]) => {
+          const m = (hx + ax) / 2;
+          const k = Math.min(hy, ay) - 32 - Math.abs(ax - hx) * 0.18;
+          x.beginPath();
+          x.moveTo(hx, hy);
+          x.quadraticCurveTo(m, k, ax, ay);
+          x.strokeStyle = ramp(ratio, 0.55);
+          x.lineWidth = lw;
+          x.stroke();
+
+          // Travelling settlement packet along quadratic Bezier
+          const u = (tSec * 0.35 + offset) % 1;
+          const inv = 1 - u;
+          const px = inv * inv * hx + 2 * inv * u * m + u * u * ax;
+          const py = inv * inv * hy + 2 * inv * u * k + u * u * ay;
+          x.beginPath();
+          x.arc(px, py, 2.6, 0, 6.283);
+          x.fillStyle = '#FFFFFF';
+          x.fill();
+
+          x.beginPath();
+          x.arc(ax, ay, 3.5, 0, 6.283);
+          x.fillStyle = ramp(ratio, 0.9);
+          x.fill();
+        });
+        x.beginPath();
+        x.arc(hx, hy, 9, 0, 6.283);
+        x.fillStyle = '#FFFFFF';
+        x.fill();
+        x.globalCompositeOperation = 'source-over';
+      }
+
+      if (type === 'flood') {
+        const tide = Math.sin(tSec * 1.1) * 0.08;
+        for (let j = 0; j < h / 8; j++) {
+          for (let i = 0; i < w / 8; i++) {
+            const v = g(i * 10, j * 10, 6) + 0.35 * Math.sin(i * 0.07) + tide;
+            x.fillStyle = v < -0.1
+              ? `hsl(${205 - (-0.1 - v) * 14},85%,${58 - Math.min(1.4, -0.1 - v) * 26}%)`
+              : `hsl(${40 + v * 38},48%,${44 + v * 14}%)`;
+            x.fillRect(i * 8, j * 8, 8, 8);
+          }
+        }
+      }
+    });
+  }
+
+  function initAll() {
+    renderHero();
+    renderFooter();
+    drawFigs(0);
+  }
+  window.addEventListener('resize', initAll);
+  initAll();
+
+  if (!still) {
+    window.addEventListener('pointermove', e => {
+      const r = hc.getBoundingClientRect();
+      if (e.clientY < r.top || e.clientY > r.bottom) return;
+      targetMx = (e.clientX - r.left) / r.width;
+      targetMy = (e.clientY - r.top) / r.height;
+      out.textContent = (6.7 - targetMy * 0.4).toFixed(4) + '° N, ' + (3.0 + targetMx * 0.8).toFixed(4) + '° E · survey point';
+    }, { passive: true });
+
+    hc.parentElement.addEventListener('pointerleave', () => {
+      out.textContent = home;
+    });
+
+    let lastHeroFrame = 0;
+    function animate(now) {
+      const tSec = now * 0.001;
+      mx += (targetMx - mx) * 0.08;
+      my += (targetMy - my) * 0.08;
+      phase = Math.sin(tSec * 0.4) * 0.25;
+      if (now - lastHeroFrame > 45) {
+        renderHero();
+        lastHeroFrame = now;
+      }
+      drawFigs(tSec);
+      requestAnimationFrame(animate);
+    }
+    requestAnimationFrame(animate);
+  }
+})();
+</script>
+</body>
+</html>
