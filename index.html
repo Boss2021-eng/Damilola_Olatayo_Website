@@ -850,6 +850,272 @@ footer .wrap { position: relative; }
   .reveal { opacity: 1; transform: none; transition: none; }
   .brand-dot { animation: none; }
 }
+
+/* Education, Honours & Certificate Gallery */
+.education-entry {
+  display: grid;
+  grid-template-columns: 14.5rem 1fr;
+  gap: 0.8rem 2.25rem;
+  padding: 1.65rem 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.education-entry p { margin-top: 0.45rem; max-width: 46rem; color: var(--ink-soft); }
+
+.credential-panels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(21rem, 1fr));
+  gap: 1.75rem;
+  margin-top: 2.25rem;
+}
+.credential-panel {
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.credential-panel:nth-child(2) { border-top-color: var(--amber); }
+.credential-panel:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.credential-panel h3 { margin-bottom: 0.85rem; }
+.credential-panel p { font-size: 1.02rem; color: var(--ink-soft); margin-bottom: 0.65rem; }
+.credential-panel p.cap { font: 500 0.84rem var(--sans); color: var(--mute); margin-bottom: 0; }
+
+ul.award-list { list-style: none; padding: 0; }
+ul.award-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+  color: var(--ink-soft);
+}
+ul.award-list li:last-child { border-bottom: 1px solid var(--line); }
+ul.award-list span {
+  color: var(--mute);
+  font: 500 0.82rem var(--mono);
+  flex-shrink: 0;
+}
+
+.cert-intro {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem 2rem;
+  margin-top: 3.25rem;
+  margin-bottom: 1.35rem;
+}
+.cert-intro p {
+  max-width: 34rem;
+  font: 400 0.98rem/1.55 var(--serif);
+  color: var(--mute);
+}
+
+.cert-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.65rem;
+}
+
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(19.5rem, 1fr));
+  gap: 1.4rem;
+}
+
+.cert-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper-elev);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms),
+              transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--card-delay, 0ms),
+              box-shadow 0.25s ease,
+              border-color 0.25s ease;
+}
+#education.visible .cert-card,
+.cert-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cert-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--teal);
+  transition-delay: 0ms;
+}
+.cert-card.hidden { display: none; }
+
+.cert-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #0B1922;
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.cert-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.cert-thumb img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 2;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cert-card:hover .cert-thumb img {
+  transform: scale(1.03);
+}
+.cert-provider,
+.cert-year {
+  position: absolute;
+  top: 0.65rem;
+  z-index: 3;
+  font: 600 0.72rem var(--mono);
+  padding: 0.22rem 0.55rem;
+  border-radius: 4px;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.cert-provider {
+  left: 0.65rem;
+  background: rgba(11, 25, 34, 0.84);
+  color: #67DCE8;
+  border: 1px solid rgba(103, 220, 232, 0.25);
+}
+.cert-year {
+  right: 0.65rem;
+  background: rgba(11, 25, 34, 0.84);
+  color: #ECF3F2;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cert-content {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1.25rem 1.35rem 1.35rem;
+}
+.cert-content h3 {
+  font-size: 1.1rem;
+  line-height: 1.32;
+  margin-bottom: 0.5rem;
+}
+.cert-content > p {
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: var(--ink-soft);
+  margin-bottom: 0.95rem;
+}
+
+.cert-details {
+  margin-top: auto;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.cert-details summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 0.52rem 0.78rem;
+  font: 600 0.82rem var(--sans);
+  color: var(--teal);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+.cert-details summary::-webkit-details-marker { display: none; }
+.cert-details summary::after {
+  content: "+";
+  font: 700 1rem var(--mono);
+  color: var(--teal);
+  transition: transform 0.22s ease;
+}
+.cert-details[open] summary::after {
+  transform: rotate(45deg);
+}
+.cert-details summary:hover {
+  background: rgba(14, 110, 120, 0.08);
+}
+.module-copy {
+  padding: 0.55rem 0.85rem 0.75rem;
+  border-top: 1px solid var(--line);
+  animation: fadeSlideDown 0.24s ease;
+}
+@keyframes fadeSlideDown {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.module-copy ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  font: 400 0.86rem/1.5 var(--sans);
+  color: var(--ink-soft);
+}
+.module-copy li + li { margin-top: 0.28rem; }
+
+.cert-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+.cert-link {
+  font: 700 0.88rem var(--sans);
+  color: var(--teal);
+  text-decoration: none;
+}
+.cert-link:hover {
+  color: var(--ochre);
+  text-decoration: underline;
+}
+.cert-type {
+  font: 500 0.72rem var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--mute);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.48rem;
+  border-radius: 4px;
+}
+
+.credential-note {
+  margin-top: 1.35rem;
+  font: 400 0.84rem/1.55 var(--sans);
+  color: var(--mute);
+  max-width: 52rem;
+}
+
+@media (max-width: 760px) {
+  .education-entry { grid-template-columns: 1fr; gap: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cert-card { opacity: 1; transform: none; transition: none; }
+}
+
 @media print {
   nav, #map, #map2, #scroll-progress, .theme-btn, .filter-bar, .copy-cite-btn { display: none !important; }
   body { background: #FFFFFF; color: #000000; }
@@ -901,7 +1167,7 @@ footer .wrap { position: relative; }
       <aside class="portrait-card reveal" aria-label="Portrait picture slot">
         <!-- Replace src="" with your photo path, e.g., src="assets/profile.jpg" -->
         <div class="photo-slot portrait-slot">
-          <img src="assets/damilola_picture.jpg" alt="Damilola Olatayo portrait" onerror="this.style.display='none'">
+          <img src="" alt="Damilola Olatayo portrait" onerror="this.style.display='none'">
           <span class="photo-slot-label">Portrait Picture Slot</span>
           <span class="photo-slot-path">Set img src="assets/..."</span>
         </div>
@@ -958,7 +1224,7 @@ footer .wrap { position: relative; }
     </div>
   </section>
 
- <section id="projects" class="reveal visible">
+  <section id="projects" class="reveal">
     <div class="section-head">
       <div>
         <span class="eyebrow">02 / Applied Work</span>
@@ -976,7 +1242,7 @@ footer .wrap { position: relative; }
     <p class="disclaimer-note"><strong>About the visuals:</strong> The interactive graphics in this section are illustrative visualisations rendered live on HTML5 Canvas to represent the spatial analysis and machine learning methods used in each project. Actual project notebooks, code, and outputs are available via the linked GitHub repositories and live apps.</p>
 
     <div class="project-list">
-      <article class="project-card reveal visible" data-tags="gis">
+      <article class="project-card reveal" data-tags="gis">
         <div class="meta">
           ArcGIS Dashboards
           <em>2026 · ArcGIS Online, Spatial Analytics</em>
@@ -998,7 +1264,7 @@ footer .wrap { position: relative; }
         </div>
       </article>
 
-      <article class="project-card reveal visible" data-tags="gis env">
+      <article class="project-card reveal" data-tags="gis env">
         <div class="meta">
           GeoDev, Nigeria
           <em>2026 · QGIS, Python, GeoPandas</em>
@@ -1021,7 +1287,7 @@ footer .wrap { position: relative; }
         </div>
       </article>
 
-      <article class="project-card reveal visible" data-tags="cv">
+      <article class="project-card reveal" data-tags="cv">
         <div class="meta">
           Personal project
           <em>YOLOv8, YOLOv12, Streamlit</em>
@@ -1044,7 +1310,7 @@ footer .wrap { position: relative; }
         </div>
       </article>
 
-      <article class="project-card reveal visible" data-tags="cv env gis">
+      <article class="project-card reveal" data-tags="cv env gis">
         <div class="meta">
           WorldQuant University
           <em>Dec 2024 to Jun 2026</em>
@@ -1067,267 +1333,6 @@ footer .wrap { position: relative; }
         </div>
       </article>
     </div>
-
-    <script>
-    (() => {
-      const sec = document.getElementById('projects');
-      if (!sec || sec.dataset.figsInit) return;
-      sec.dataset.figsInit = '1';
-
-      const R = [[11,60,93],[27,153,139],[197,216,109],[244,185,66],[228,87,46],[164,19,60]];
-      const ramp = (t, a = 1) => {
-        t = Math.max(0, Math.min(0.999, t)) * (R.length - 1);
-        const i = t | 0, u = t - i, p = R[i], q = R[i + 1];
-        return `rgba(${p.map((v, k) => (v + (q[k] - v) * u) | 0)},${a})`;
-      };
-      const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
-      const g = (x, y, s) => Math.sin(x * 0.011 + s) * Math.cos(y * 0.014 + s * 0.5) + 0.5 * Math.sin((x + y) * 0.007 + s * 2);
-
-      const canvases = [...sec.querySelectorAll('canvas.fig')];
-      const heatBlobs = (() => {
-        const r = rnd(19), arr = [];
-        for (let n = 0; n < 14; n++) arr.push([r() * 640, r() * 260, 32 + r() * 68, 0.45 + r() * 0.85, r() * 6.28]);
-        return arr;
-      })();
-      const heatSensors = (() => {
-        const r = rnd(42), arr = [];
-        for (let n = 0; n < 9; n++) arr.push([40 + r() * 560, 30 + r() * 200]);
-        return arr;
-      })();
-      const choroPts = (() => {
-        const r = rnd(7), arr = [];
-        for (let n = 0; n < 130; n++) arr.push([r() * 640, r() * 260]);
-        return arr;
-      })();
-
-      function drawLondonRescue(ctx, w, h, tSec) {
-        ctx.clearRect(0, 0, w, h);
-        ctx.fillStyle = '#F7F5F0';
-        ctx.fillRect(0, 0, w, h);
-        ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
-        ctx.lineWidth = 1;
-        ctx.beginPath();
-        ctx.moveTo(w * 0.58, 16);
-        ctx.lineTo(w * 0.58, h - 16);
-        ctx.stroke();
-
-        const boroughs = [
-          { x: 42,  y: 36,  w: 62, h: 42, fill: 'rgba(14, 110, 120, 0.22)' },
-          { x: 108, y: 30,  w: 68, h: 48, fill: 'rgba(14, 110, 120, 0.48)' },
-          { x: 180, y: 36,  w: 72, h: 44, fill: 'rgba(14, 110, 120, 0.30)' },
-          { x: 256, y: 42,  w: 64, h: 40, fill: 'rgba(14, 110, 120, 0.18)' },
-          { x: 36,  y: 84,  w: 66, h: 46, fill: 'rgba(14, 110, 120, 0.35)' },
-          { x: 106, y: 82,  w: 70, h: 46, fill: 'rgba(14, 110, 120, 0.72)' },
-          { x: 180, y: 84,  w: 74, h: 44, fill: 'rgba(14, 110, 120, 0.55)' },
-          { x: 258, y: 86,  w: 66, h: 44, fill: 'rgba(14, 110, 120, 0.28)' },
-          { x: 48,  y: 144, w: 68, h: 46, fill: 'rgba(14, 110, 120, 0.25)' },
-          { x: 120, y: 142, w: 72, h: 50, fill: 'rgba(14, 110, 120, 0.62)' },
-          { x: 196, y: 144, w: 68, h: 46, fill: 'rgba(14, 110, 120, 0.40)' },
-          { x: 268, y: 146, w: 54, h: 42, fill: 'rgba(14, 110, 120, 0.20)' }
-        ];
-        boroughs.forEach(b => {
-          ctx.fillStyle = b.fill;
-          ctx.strokeStyle = '#FFFFFF';
-          ctx.lineWidth = 1.5;
-          ctx.fillRect(b.x, b.y, b.w, b.h);
-          ctx.strokeRect(b.x, b.y, b.w, b.h);
-        });
-
-        ctx.strokeStyle = '#0E6E78';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(28, 136);
-        ctx.bezierCurveTo(110, 126, 175, 146, 332, 132);
-        ctx.stroke();
-
-        const pins = [
-          { x: 140, y: 104, r: 4.5 },
-          { x: 212, y: 102, r: 4.0 },
-          { x: 155, y: 166, r: 4.5 },
-          { x: 138, y: 54,  r: 3.5 },
-          { x: 228, y: 165, r: 3.5 }
-        ];
-        const pulse = 1 + 0.25 * Math.sin(tSec * 2.5);
-        pins.forEach(p => {
-          ctx.fillStyle = 'rgba(196, 85, 42, 0.22)';
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r * 2.1 * pulse, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#C4552A';
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-        });
-
-        const rx = w * 0.61, rw = w * 0.35;
-        [0, 1].forEach(idx => {
-          const cx = rx + idx * (rw * 0.52), cw = rw * 0.48;
-          ctx.fillStyle = '#FFFFFF';
-          ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
-          ctx.fillRect(cx, 28, cw, 44);
-          ctx.strokeRect(cx, 28, cw, 44);
-          ctx.fillStyle = idx === 0 ? '#0E6E78' : '#C4552A';
-          ctx.fillRect(cx + 10, 38, cw * 0.45, 7);
-          ctx.fillStyle = 'rgba(20, 40, 45, 0.25)';
-          ctx.fillRect(cx + 10, 52, cw * 0.7, 5);
-        });
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
-        ctx.fillRect(rx, 84, rw, 144);
-        ctx.strokeRect(rx, 84, rw, 144);
-
-        const bars = [
-          { label: 'Cats',     pct: 0.84, color: '#0E6E78' },
-          { label: 'Birds',    pct: 0.66, color: '#1F8A94' },
-          { label: 'Dogs',     pct: 0.52, color: '#C4552A' },
-          { label: 'Wildlife', pct: 0.38, color: '#4A6B70' }
-        ];
-        ctx.font = '600 11px system-ui, sans-serif';
-        bars.forEach((bar, i) => {
-          const by = 104 + i * 30;
-          ctx.fillStyle = '#233539';
-          ctx.fillText(bar.label, rx + 12, by + 9);
-          const trackX = rx + 68, trackW = rw - 82;
-          ctx.fillStyle = 'rgba(20, 40, 45, 0.08)';
-          ctx.fillRect(trackX, by, trackW, 10);
-          ctx.fillStyle = bar.color;
-          ctx.fillRect(trackX, by, trackW * bar.pct, 10);
-        });
-      }
-
-      function render(tSec) {
-        const w = 640, h = 260;
-        canvases.forEach(c => {
-          if (c.closest('.hidden')) return;
-          const x = c.getContext('2d');
-          if (!x) return;
-          const type = c.dataset.t;
-
-          if (type === 'london-rescue') {
-            drawLondonRescue(x, w, h, tSec);
-          } else if (type === 'choro') {
-            for (let j = 0; j < h / 16; j++) {
-              for (let i = 0; i < w / 16; i++) {
-                x.fillStyle = ramp((g(i * 21, j * 21, 3 + Math.sin(tSec * 0.5) * 0.2) + 1.5) / 3);
-                x.fillRect(i * 16, j * 16, 16, 16);
-              }
-            }
-            x.strokeStyle = 'rgba(255,255,255,0.28)';
-            x.lineWidth = 1;
-            for (let i = 0; i < w; i += 64) x.strokeRect(i, 0, 64, h);
-            const pulse = 2.1 + Math.sin(tSec * 2.5) * 0.55;
-            choroPts.forEach(([px, py]) => {
-              x.beginPath();
-              x.arc(px, py, pulse, 0, 6.283);
-              x.fillStyle = 'rgba(255,255,255,0.92)';
-              x.fill();
-            });
-            x.fillStyle = 'rgba(11,25,34,0.75)';
-            x.fillRect(10, h - 44, 146, 34);
-            for (let i = 0; i < 120; i++) {
-              x.fillStyle = ramp(i / 120);
-              x.fillRect(18 + i, h - 22, 1.2, 8);
-            }
-            x.fillStyle = '#fff';
-            x.font = '600 10px sans-serif';
-            x.fillText('lower burden', 18, h - 28);
-            x.fillText('higher', 106, h - 28);
-          } else if (type === 'detect') {
-            const r = rnd(7);
-            for (let j = 0; j < h / 6; j++) {
-              for (let i = 0; i < w / 6; i++) {
-                const b = (i * 6 % 48 < 24) ? 0 : 1;
-                x.fillStyle = `hsl(${92 + r() * 34},${48 + b * 12}%,${20 + b * 9 + r() * 10}%)`;
-                x.fillRect(i * 6, j * 6, 6, 6);
-              }
-            }
-            const scanX = ((tSec * 95) % (w + 40)) - 20;
-            x.strokeStyle = 'rgba(53, 208, 224, 0.35)';
-            x.lineWidth = 2;
-            x.beginPath();
-            x.moveTo(scanX, 0);
-            x.lineTo(scanX, h);
-            x.stroke();
-
-            const boxes = [
-              [70 + Math.sin(tSec * 1.4) * 5, 80, 72, 110, '#FF5A36', 'person 0.91'],
-              [260, 120 + Math.cos(tSec * 1.2) * 4, 122, 70, '#FFC233', 'cattle 0.87'],
-              [470 - Math.sin(tSec * 1.1) * 6, 60, 112, 62, '#35D0E0', 'vehicle 0.79']
-            ];
-            boxes.forEach(([a, b, bw, bh, col, label]) => {
-              x.fillStyle = 'rgba(15,15,15,0.6)';
-              x.beginPath();
-              x.ellipse(a + bw / 2, b + bh / 2, bw / 2.6, bh / 2.6, 0, 0, 6.283);
-              x.fill();
-              x.strokeStyle = col;
-              x.lineWidth = 2.5;
-              x.strokeRect(a, b, bw, bh);
-              x.font = '600 12px monospace';
-              const m = x.measureText(label).width + 10;
-              x.fillStyle = col;
-              x.fillRect(a, b - 19, m, 19);
-              x.fillStyle = '#10242B';
-              x.fillText(label, a + 5, b - 5);
-            });
-          } else if (type === 'heat') {
-            for (let j = 0; j < h / 8; j++) {
-              for (let i = 0; i < w / 8; i++) {
-                let v = 0;
-                const px = i * 8, py = j * 8;
-                for (let b = 0; b < heatBlobs.length; b++) {
-                  const [bx, by, s, k, ph] = heatBlobs[b];
-                  const modK = k * (0.85 + 0.18 * Math.sin(tSec * 1.5 + ph));
-                  const dx = px - bx, dy = py - by;
-                  v += modK * Math.exp(-(dx * dx + dy * dy) / (2 * s * s));
-                }
-                x.fillStyle = ramp(v * 0.85);
-                x.fillRect(px, py, 8, 8);
-              }
-            }
-            heatSensors.forEach(([sx, sy]) => {
-              x.beginPath();
-              x.arc(sx, sy, 6, 0, 6.283);
-              x.strokeStyle = '#fff';
-              x.lineWidth = 2;
-              x.stroke();
-              x.fillStyle = '#10242B';
-              x.beginPath();
-              x.arc(sx, sy, 2.5, 0, 6.283);
-              x.fill();
-            });
-          }
-        });
-      }
-
-      /* Filter buttons */
-      const filterBtns = [...sec.querySelectorAll('.filter-btn')];
-      const cards = [...sec.querySelectorAll('.project-card')];
-      filterBtns.forEach(btn => {
-        btn.addEventListener('click', () => {
-          filterBtns.forEach(b => b.classList.remove('active'));
-          btn.classList.add('active');
-          const f = btn.dataset.filter;
-          cards.forEach(card => {
-            const tags = (card.dataset.tags || '').split(' ');
-            const show = f === 'all' || tags.includes(f);
-            card.classList.toggle('hidden', !show);
-            if (show) card.classList.add('visible');
-          });
-          render(performance.now() * 0.001);
-        });
-      });
-
-      render(0);
-      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const tick = now => {
-          render(now * 0.001);
-          requestAnimationFrame(tick);
-        };
-        requestAnimationFrame(tick);
-      }
-    })();
-    </script>
   </section>
 
   <section id="publication" class="reveal">
@@ -1394,7 +1399,8 @@ footer .wrap { position: relative; }
       </div>
     </div>
   </section>
-  <section id="education" class="reveal">
+
+    <section id="education" class="reveal">
     <div class="section-head">
       <div>
         <span class="eyebrow">05 / Credentials</span>
@@ -1886,7 +1892,41 @@ footer .wrap { position: relative; }
     </p>
   </section>
 
-  
+  <section id="skills" class="reveal">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">06 / Technical Toolkit</span>
+        <h2>Technical skills</h2>
+      </div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h3>GIS &amp; Remote Sensing</h3>
+        <div class="pill-cloud">
+          <span>ArcGIS Pro</span><span>ArcGIS Online</span><span>QGIS</span><span>Google Earth Pro</span><span>ENVI</span><span>Global Mapper</span><span>AutoCAD</span><span>GeoPandas</span><span>Shapely</span><span>Fiona</span><span>Rasterio</span><span>GDAL</span><span>ArcPy</span><span>Folium</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Machine Learning &amp; GeoAI</h3>
+        <div class="pill-cloud">
+          <span>PyTorch</span><span>TensorFlow</span><span>scikit-learn</span><span>YOLOv3 / v8 / v12</span><span>ResNet</span><span>Transfer Learning</span><span>Stable Diffusion (LoRA)</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Data &amp; Visualisation</h3>
+        <div class="pill-cloud">
+          <span>Python</span><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Power BI</span><span>Microsoft Fabric</span><span>Streamlit</span><span>Dash</span><span>SQL / MySQL</span><span>Excel</span>
+        </div>
+      </div>
+      <div class="skill-card">
+        <h3>Software &amp; Field Surveying</h3>
+        <div class="pill-cloud">
+          <span>FastAPI</span><span>MATLAB</span><span>JavaScript</span><span>Node.js</span><span>Django</span><span>HTML / CSS</span><span>Total Station</span><span>Electronic Levelling</span><span>Traversing</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section id="community" class="reveal">
     <div class="section-head">
       <div>
@@ -1903,7 +1943,7 @@ footer .wrap { position: relative; }
           <span class="community-tag">YSN</span>
           <!-- Replace src="" with your photo path when ready -->
           <div class="photo-slot community-slot">
-            <img src="assets/1642805631542.jpeg" alt="Young Surveyors Network role photo" onerror="this.style.display='none'">
+            <img src="" alt="Young Surveyors Network role photo" onerror="this.style.display='none'">
             <span class="photo-slot-label">YSN Picture Slot</span>
             <span class="photo-slot-path">Set img src="assets/..."</span>
           </div>
@@ -1926,10 +1966,28 @@ footer .wrap { position: relative; }
           <div class="slideshow" data-autoplay="4500" aria-label="NYSC Community Development Service photo slideshow">
             <!-- Slide 1: Replace src="" with your first NYSC photo -->
             <div class="slide active">
-              <img src="assets/Photo%20from%20Damilola.jpg" alt="NYSC Community Development Service photo 1" onerror="this.style.display='none'">
+              <img src="" alt="NYSC Community Development Service photo 1" onerror="this.style.display='none'">
               <span class="photo-slot-label">NYSC CDS Photo 1</span>
-              <span class="photo-slot-path">Set img src="assets/damilola_picture.jpg"</span>
+              <span class="photo-slot-path">Set img src="assets/nysc-1.jpg"</span>
             </div>
+
+            <!-- Slide 2: Replace src="" with your second NYSC photo -->
+            <div class="slide">
+              <img src="" alt="NYSC Community Development Service photo 2" onerror="this.style.display='none'">
+              <span class="photo-slot-label">NYSC CDS Photo 2</span>
+              <span class="photo-slot-path">Set img src="assets/nysc-2.jpg"</span>
+            </div>
+
+            <!-- Slide 3: Replace src="" with your third NYSC photo (duplicate or remove .slide blocks as needed) -->
+            <div class="slide">
+              <img src="" alt="NYSC Community Development Service photo 3" onerror="this.style.display='none'">
+              <span class="photo-slot-label">NYSC CDS Photo 3</span>
+              <span class="photo-slot-path">Set img src="assets/nysc-3.jpg"</span>
+            </div>
+
+            <button class="slide-btn slide-prev" type="button" aria-label="Previous photo">‹</button>
+            <button class="slide-btn slide-next" type="button" aria-label="Next photo">›</button>
+            <div class="slide-dots" role="tablist" aria-label="Choose slide"></div>
           </div>
         </div>
         <div class="community-body">
@@ -1997,8 +2055,8 @@ footer .wrap { position: relative; }
     <h2>Let's talk about research</h2>
     <p class="big"><a href="mailto:Olatayo80@gmail.com">Olatayo80@gmail.com</a></p>
     <div class="footer-links">
-      <a href="https://www.linkedin.com/in/damilola-olatayo-57ba93135" target="_blank" rel="noopener">LinkedIn ↗</a>
-      <a href="https://github.com/Boss2021-eng" target="_blank" rel="noopener">GitHub ↗</a>
+      <a href="https://www.linkedin.com/in/damilola-olatayo-57ba93135" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="https://github.com/Boss2021-eng" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
       <a href="assets/Damilola_Olatayo_CV.pdf">Curriculum Vitae (PDF)</a>
     </div>
     <small>© 2026 Damilola Olatayo · Surveying &amp; Geoinformatics Engineering, GeoAI &amp; Spatial Data Science · Based in Lagos, Nigeria.</small>
@@ -2307,7 +2365,9 @@ footer .wrap { position: relative; }
   function drawFigs(tSec) {
     const w = 640, h = 260;
     figCanvases.forEach(c => {
+      if (c.closest('.hidden')) return;
       const x = c.getContext('2d');
+      if (!x) return;
       const type = c.dataset.t;
 
       if (type === 'london-rescue') {
@@ -2506,10 +2566,168 @@ footer .wrap { position: relative; }
     }
   });
 
+
+  /* Credential Gallery Filter & Staggered Reveal */
+  const certFilterBtns = [...document.querySelectorAll('[data-cert-filter]')];
+  const certCards = [...document.querySelectorAll('.cert-card')];
+  certFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      certFilterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const grp = btn.dataset.certFilter;
+      let visIdx = 0;
+      certCards.forEach(card => {
+        const show = grp === 'all' || card.dataset.certGroup === grp;
+        card.classList.toggle('hidden', !show);
+        if (show) {
+          card.style.setProperty('--card-delay', `${Math.min(visIdx * 45, 360)}ms`);
+          card.classList.add('visible');
+          visIdx++;
+        }
+      });
+    });
+  });
+
+  /* Animated Certificate Thumbnails (Cartographic & AI/BI Motifs) */
+  const certCanvases = [...document.querySelectorAll('.cert-canvas')];
+  function drawCertFigs(tSec) {
+    const w = 480, h = 270;
+    certCanvases.forEach((c, idx) => {
+      const card = c.closest('.cert-card');
+      if (card && card.classList.contains('hidden')) return;
+      const img = c.parentElement?.querySelector('img');
+      if (img && img.complete && img.naturalWidth > 0 && img.style.display !== 'none') return;
+      const x = c.getContext('2d');
+      if (!x) return;
+
+      const motif = c.dataset.motif;
+      const ph = idx * 0.9;
+      x.fillStyle = '#0B1922';
+      x.fillRect(0, 0, w, h);
+
+      // Subtle coordinate grid
+      x.strokeStyle = 'rgba(103, 220, 232, 0.08)';
+      x.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 40) { x.beginPath(); x.moveTo(gx, 0); x.lineTo(gx, h); x.stroke(); }
+      for (let gy = 45; gy < h; gy += 45) { x.beginPath(); x.moveTo(0, gy); x.lineTo(w, gy); x.stroke(); }
+
+      if (motif === 'contours' || motif === 'graticule') {
+        for (let r = 0; r < 6; r++) {
+          x.beginPath();
+          const rad = 28 + r * 22 + Math.sin(tSec * 1.1 + r + ph) * 4;
+          for (let a = 0; a <= 64; a++) {
+            const ang = (a / 64) * Math.PI * 2;
+            const wob = Math.sin(ang * 3 + tSec * 0.8 + r) * 8 + Math.cos(ang * 2 - ph) * 6;
+            const px = w * 0.52 + Math.cos(ang) * (rad * 1.35 + wob);
+            const py = h * 0.54 + Math.sin(ang) * (rad * 0.82 + wob * 0.6);
+            a === 0 ? x.moveTo(px, py) : x.lineTo(px, py);
+          }
+          x.strokeStyle = r % 2 === 0 ? 'rgba(24, 169, 153, 0.55)' : 'rgba(244, 185, 66, 0.42)';
+          x.lineWidth = r === 2 ? 2 : 1.2;
+          x.stroke();
+        }
+      } else if (motif === 'spatial-net' || motif === 'comp-graph') {
+        const nodes = [];
+        for (let n = 0; n < 11; n++) {
+          nodes.push([
+            70 + ((n * 73) % 340) + Math.sin(tSec * 1.2 + n + ph) * 8,
+            55 + ((n * 53) % 165) + Math.cos(tSec * 1.0 + n) * 7
+          ]);
+        }
+        for (let i = 0; i < nodes.length; i++) {
+          for (let j = i + 1; j < nodes.length; j++) {
+            const d = Math.hypot(nodes[i][0] - nodes[j][0], nodes[i][1] - nodes[j][1]);
+            if (d < 145) {
+              x.strokeStyle = `rgba(36, 184, 199, ${(1 - d / 145) * 0.55})`;
+              x.lineWidth = 1.2;
+              x.beginPath();
+              x.moveTo(nodes[i][0], nodes[i][1]);
+              x.lineTo(nodes[j][0], nodes[j][1]);
+              x.stroke();
+            }
+          }
+        }
+        nodes.forEach(([nx, ny], ni) => {
+          x.fillStyle = ni % 3 === 0 ? '#F5B841' : '#67DCE8';
+          x.beginPath();
+          x.arc(nx, ny, ni % 3 === 0 ? 4.5 : 3.2, 0, Math.PI * 2);
+          x.fill();
+        });
+      } else if (motif === 'enterprise-grid' || motif === 'fabric-lake') {
+        const layers = [
+          { y: 72, col: '#18A999', label: 'BRONZE / RAW' },
+          { y: 135, col: '#49D6E5', label: 'SILVER / SPATIAL' },
+          { y: 198, col: '#F5B841', label: 'GOLD / SEMANTIC' }
+        ];
+        layers.forEach((ly, li) => {
+          x.strokeStyle = ly.col;
+          x.fillStyle = 'rgba(17, 35, 43, 0.85)';
+          x.lineWidth = 1.5;
+          x.fillRect(110, ly.y - 18, 260, 34);
+          x.strokeRect(110, ly.y - 18, 260, 34);
+          const pulseX = 118 + (((tSec * 70 + li * 85) % 236));
+          x.fillStyle = ly.col;
+          x.fillRect(pulseX, ly.y - 12, 10, 22);
+        });
+      } else if (motif === 'raster-scan' || motif === 'cv-bboxes') {
+        for (let r = 0; r < 5; r++) {
+          for (let col = 0; col < 9; col++) {
+            const v = 0.25 + 0.35 * Math.sin(col * 0.7 + r * 0.9 + tSec * 1.4);
+            x.fillStyle = ramp(v, 0.38);
+            x.fillRect(60 + col * 40, 52 + r * 36, 36, 32);
+          }
+        }
+        const sx = 60 + ((tSec * 110) % 360);
+        x.strokeStyle = '#67DCE8';
+        x.lineWidth = 2;
+        x.beginPath(); x.moveTo(sx, 46); x.lineTo(sx, 236); x.stroke();
+        x.strokeStyle = '#F26B4E';
+        x.lineWidth = 2.2;
+        x.strokeRect(155, 86, 94, 72);
+        x.strokeStyle = '#F5B841';
+        x.strokeRect(275, 118, 86, 68);
+      } else if (motif === 'bi-bars' || motif === 'wave-dist') {
+        const vals = [0.55, 0.82, 0.48, 0.92, 0.68, 0.76, 0.61];
+        vals.forEach((v, bi) => {
+          const animV = v * (0.88 + 0.12 * Math.sin(tSec * 1.8 + bi));
+          const bh = animV * 135;
+          const bx = 78 + bi * 48;
+          const by = 220 - bh;
+          x.fillStyle = bi === 3 ? '#F5B841' : '#18A999';
+          x.fillRect(bx, by, 30, bh);
+        });
+      } else if (motif === 'scatter-reg' || motif === 'clusters') {
+        x.strokeStyle = 'rgba(245, 184, 65, 0.75)';
+        x.lineWidth = 2;
+        x.beginPath();
+        x.moveTo(75, 210);
+        x.lineTo(405, 68);
+        x.stroke();
+        for (let p = 0; p < 18; p++) {
+          const t = p / 17;
+          const px = 85 + t * 310;
+          const py = 205 - t * 132 + Math.sin(p * 2.4 + tSec * 1.5) * 16;
+          x.fillStyle = p % 2 === 0 ? '#67DCE8' : '#F26B4E';
+          x.beginPath();
+          x.arc(px, py, 3.8, 0, Math.PI * 2);
+          x.fill();
+        }
+      } else {
+        // code-nodes
+        for (let ln = 0; ln < 6; ln++) {
+          const lw = 110 + ((ln * 67) % 190) + Math.sin(tSec * 1.6 + ln) * 14;
+          x.fillStyle = ln % 2 === 0 ? 'rgba(103, 220, 232, 0.5)' : 'rgba(245, 184, 65, 0.45)';
+          x.fillRect(84 + (ln % 2) * 24, 64 + ln * 26, lw, 10);
+        }
+      }
+    });
+  }
+
   function initAll() {
     renderHero();
     renderFooter();
     drawFigs(0);
+    drawCertFigs(0);
   }
   window.addEventListener('resize', initAll);
   initAll();
@@ -2538,6 +2756,7 @@ footer .wrap { position: relative; }
         lastHeroFrame = now;
       }
       drawFigs(tSec);
+      drawCertFigs(tSec);
       requestAnimationFrame(animate);
     }
     requestAnimationFrame(animate);
