@@ -737,7 +737,7 @@ footer .wrap { position: relative; }
             </div>
             <div>
              <div class="fig-wrap">
-                <canvas class="fig" data-t="choro" width="640" height="260" role="img" aria-label="Illustration: Borough-level choropleth map of animal rescue incidents across Greater London"></canvas>
+                <canvas class="fig" data-t="london-rescue" width="640" height="260" role="img" aria-label="Illustration: Borough-level choropleth map of animal rescue incidents across Greater London"></canvas>
                 <span class="fig-badge">Interactive Spatial Dashboard</span>
               </div>
               <p class="cap">Illustrative canvas graphic representing borough-level incident density across Greater London.</p>
@@ -1374,6 +1374,129 @@ footer .wrap { position: relative; }
     requestAnimationFrame(animate);
   }
 })();
+  function drawLondonRescue(ctx, w, h, t = 0) {
+  ctx.clearRect(0, 0, w, h);
+
+  // Subtle dashboard panel background & divider
+  ctx.fillStyle = '#F7F5F0';
+  ctx.fillRect(0, 0, w, h);
+  ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
+  ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(w * 0.58, 16);
+  ctx.lineTo(w * 0.58, h - 16);
+  ctx.stroke();
+
+  // Left: Stylized Greater London borough grid + River Thames curve
+  const boroughs = [
+    { x: 42,  y: 36,  w: 62, h: 42, fill: 'rgba(14, 110, 120, 0.22)' },
+    { x: 108, y: 30,  w: 68, h: 48, fill: 'rgba(14, 110, 120, 0.48)' },
+    { x: 180, y: 36,  w: 72, h: 44, fill: 'rgba(14, 110, 120, 0.30)' },
+    { x: 256, y: 42,  w: 64, h: 40, fill: 'rgba(14, 110, 120, 0.18)' },
+    { x: 36,  y: 84,  w: 66, h: 46, fill: 'rgba(14, 110, 120, 0.35)' },
+    { x: 106, y: 82,  w: 70, h: 46, fill: 'rgba(14, 110, 120, 0.72)' },
+    { x: 180, y: 84,  w: 74, h: 44, fill: 'rgba(14, 110, 120, 0.55)' },
+    { x: 258, y: 86,  w: 66, h: 44, fill: 'rgba(14, 110, 120, 0.28)' },
+    { x: 48,  y: 144, w: 68, h: 46, fill: 'rgba(14, 110, 120, 0.25)' },
+    { x: 120, y: 142, w: 72, h: 50, fill: 'rgba(14, 110, 120, 0.62)' },
+    { x: 196, y: 144, w: 68, h: 46, fill: 'rgba(14, 110, 120, 0.40)' },
+    { x: 268, y: 146, w: 54, h: 42, fill: 'rgba(14, 110, 120, 0.20)' }
+  ];
+
+  boroughs.forEach((b) => {
+    ctx.fillStyle = b.fill;
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.roundRect(b.x, b.y, b.w, b.h, 4);
+    ctx.fill();
+    ctx.stroke();
+  });
+
+  // River Thames ribbon across the map
+  ctx.strokeStyle = '#0E6E78';
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(28, 136);
+  ctx.bezierCurveTo(110, 126, 175, 146, 332, 132);
+  ctx.stroke();
+
+  // Pulsing rescue incident markers
+  const pins = [
+    { x: 140, y: 104, r: 4.5 },
+    { x: 212, y: 102, r: 4.0 },
+    { x: 155, y: 166, r: 4.5 },
+    { x: 138, y: 54,  r: 3.5 },
+    { x: 228, y: 165, r: 3.5 }
+  ];
+  const pulse = 1 + 0.25 * Math.sin(t * 0.05);
+  pins.forEach((p) => {
+    ctx.fillStyle = 'rgba(196, 85, 42, 0.22)';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r * 2.1 * pulse, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.fillStyle = '#C4552A';
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+    ctx.fill();
+  });
+
+  // Right: Linked Dashboard KPI cards + Species Breakdown bars
+  const rx = w * 0.61;
+  const rw = w * 0.35;
+
+  // Two mini KPI cards
+  [0, 1].forEach((idx) => {
+    const cx = rx + idx * (rw * 0.52);
+    const cw = rw * 0.48;
+    ctx.fillStyle = '#FFFFFF';
+    ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
+    ctx.beginPath();
+    ctx.roundRect(cx, 28, cw, 44, 6);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.fillStyle = idx === 0 ? '#0E6E78' : '#C4552A';
+    ctx.fillRect(cx + 10, 38, cw * 0.45, 7);
+    ctx.fillStyle = 'rgba(20, 40, 45, 0.25)';
+    ctx.fillRect(cx + 10, 52, cw * 0.7, 5);
+  });
+
+  // Species breakdown horizontal bars card
+  ctx.fillStyle = '#FFFFFF';
+  ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
+  ctx.beginPath();
+  ctx.roundRect(rx, 84, rw, 144, 6);
+  ctx.fill();
+  ctx.stroke();
+
+  const bars = [
+    { label: 'Cats',     pct: 0.84, color: '#0E6E78' },
+    { label: 'Birds',    pct: 0.66, color: '#1F8A94' },
+    { label: 'Dogs',     pct: 0.52, color: '#C4552A' },
+    { label: 'Wildlife', pct: 0.38, color: '#4A6B70' }
+  ];
+
+  ctx.font = '600 11px system-ui, sans-serif';
+  bars.forEach((bar, i) => {
+    const by = 104 + i * 30;
+    ctx.fillStyle = '#233539';
+    ctx.fillText(bar.label, rx + 12, by + 9);
+
+    const trackX = rx + 68;
+    const trackW = rw - 82;
+    ctx.fillStyle = 'rgba(20, 40, 45, 0.08)';
+    ctx.beginPath();
+    ctx.roundRect(trackX, by, trackW, 10, 4);
+    ctx.fill();
+
+    ctx.fillStyle = bar.color;
+    ctx.beginPath();
+    ctx.roundRect(trackX, by, trackW * bar.pct, 10, 4);
+    ctx.fill();
+  });
+}
 </script>
 </body>
 </html>
