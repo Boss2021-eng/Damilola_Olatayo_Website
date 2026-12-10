@@ -958,7 +958,7 @@ footer .wrap { position: relative; }
     </div>
   </section>
 
-  <section id="projects" class="reveal">
+ <section id="projects" class="reveal visible">
     <div class="section-head">
       <div>
         <span class="eyebrow">02 / Applied Work</span>
@@ -976,7 +976,7 @@ footer .wrap { position: relative; }
     <p class="disclaimer-note"><strong>About the visuals:</strong> The interactive graphics in this section are illustrative visualisations rendered live on HTML5 Canvas to represent the spatial analysis and machine learning methods used in each project. Actual project notebooks, code, and outputs are available via the linked GitHub repositories and live apps.</p>
 
     <div class="project-list">
-      <article class="project-card reveal" data-tags="gis">
+      <article class="project-card reveal visible" data-tags="gis">
         <div class="meta">
           ArcGIS Dashboards
           <em>2026 · ArcGIS Online, Spatial Analytics</em>
@@ -993,12 +993,12 @@ footer .wrap { position: relative; }
           <h3>London Animal Rescue Dashboard</h3>
           <p>An interactive ArcGIS Dashboard mapping and visualising animal rescue incidents across Greater London boroughs. Enables spatial comparison of incident density, species breakdowns, and borough-level trends through linked map views and dynamic summary indicators.</p>
           <div class="card-links">
-            <a href="https://www.arcgis.com/apps/dashboards/1f461e429b484ea5bab2475c2afc1cba#" target="_blank" rel="noopener">Launch Live Dashboard ↗</a>
+            <a href="https://www.arcgis.com/apps/dashboards/1f461e429b484ea5bab2475c2afc1cba" target="_blank" rel="noopener noreferrer">Launch Live Dashboard ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="project-card reveal" data-tags="gis env">
+      <article class="project-card reveal visible" data-tags="gis env">
         <div class="meta">
           GeoDev, Nigeria
           <em>2026 · QGIS, Python, GeoPandas</em>
@@ -1015,13 +1015,13 @@ footer .wrap { position: relative; }
           <h3>Health care facilities distribution in relation to population</h3>
           <p>Analysed 2,320 healthcare facilities across the 20 Lagos LGAs to measure spatial inequity against population distribution. Ajeromi-Ifelodun, Ibeju-Lekki, and Epe emerged as the most overburdened areas. Automated ward and LGA area calculations in Python (3,622.1 km² mapped) and ran nearest-facility distance and ward-coverage analysis to give policymakers clear, evidence-based priorities.</p>
           <div class="card-links">
-            <a href="https://github.com/Boss2021-eng/Geo-Dev-Lab/blob/main/Week%204/04.month-1-summary.md" target="_blank" rel="noopener">View Project ↗</a>
-            <a href="https://github.com/Boss2021-eng/Geo-Dev-Lab/tree/main" target="_blank" rel="noopener">Explore Repository ↗</a>
+            <a href="https://github.com/Boss2021-eng/Geo-Dev-Lab/blob/main/Week%204/04.month-1-summary.md" target="_blank" rel="noopener noreferrer">View Project ↗</a>
+            <a href="https://github.com/Boss2021-eng/Geo-Dev-Lab/tree/main" target="_blank" rel="noopener noreferrer">Explore Repository ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="project-card reveal" data-tags="cv">
+      <article class="project-card reveal visible" data-tags="cv">
         <div class="meta">
           Personal project
           <em>YOLOv8, YOLOv12, Streamlit</em>
@@ -1038,13 +1038,13 @@ footer .wrap { position: relative; }
           <h3>Farm invasion detection</h3>
           <p>A deployed farm security tool that detects and classifies intrusion objects in imagery, supports interactive confidence thresholding, and exports annotated visual results through a web-based Streamlit interface.</p>
           <div class="card-links">
-            <a href="https://farmintrusion-5isujh7x227c6fjbop8emh.streamlit.app/" target="_blank" rel="noopener">Launch Live Streamlit App ↗</a>
-            <a href="https://github.com/Boss2021-eng/farm_invasion" target="_blank" rel="noopener">Explore Repository ↗</a>
+            <a href="https://farmintrusion-5isujh7x227c6fjbop8emh.streamlit.app/" target="_blank" rel="noopener noreferrer">Launch Live Streamlit App ↗</a>
+            <a href="https://github.com/Boss2021-eng/farm_invasion" target="_blank" rel="noopener noreferrer">Explore Repository ↗</a>
           </div>
         </div>
       </article>
 
-      <article class="project-card reveal" data-tags="cv env gis">
+      <article class="project-card reveal visible" data-tags="cv env gis">
         <div class="meta">
           WorldQuant University
           <em>Dec 2024 to Jun 2026</em>
@@ -1061,12 +1061,273 @@ footer .wrap { position: relative; }
           <h3>Applied data science and computer vision labs</h3>
           <p>Completed 14 end-to-end projects across environmental modelling, geospatial analytics, computer vision, and finance—including air quality forecasting for Nairobi (PyMongo, pandas), earthquake building damage assessment for Nepal (SQLite), crop disease detection (PyTorch), wildlife detection with neural networks, traffic monitoring with YOLO, and housing price modelling in Mexico (scikit-learn).</p>
           <div class="card-links">
-            <a href="https://www.credly.com/badges/3cbbbf7f-519c-419e-928b-1b59d5b31309/public_url" target="_blank" rel="noopener">Applied Data Science Badge ↗</a>
-            <a href="https://www.credly.com/badges/b57aa18d-4294-40f4-93b4-df9f0f7ee645/public_url" target="_blank" rel="noopener">Computer Vision Badge ↗</a>
+            <a href="https://www.credly.com/badges/3cbbbf7f-519c-419e-928b-1b59d5b31309/public_url" target="_blank" rel="noopener noreferrer">Applied Data Science Badge ↗</a>
+            <a href="https://www.credly.com/badges/b57aa18d-4294-40f4-93b4-df9f0f7ee645/public_url" target="_blank" rel="noopener noreferrer">Computer Vision Badge ↗</a>
           </div>
         </div>
       </article>
     </div>
+
+    <script>
+    (() => {
+      const sec = document.getElementById('projects');
+      if (!sec || sec.dataset.figsInit) return;
+      sec.dataset.figsInit = '1';
+
+      const R = [[11,60,93],[27,153,139],[197,216,109],[244,185,66],[228,87,46],[164,19,60]];
+      const ramp = (t, a = 1) => {
+        t = Math.max(0, Math.min(0.999, t)) * (R.length - 1);
+        const i = t | 0, u = t - i, p = R[i], q = R[i + 1];
+        return `rgba(${p.map((v, k) => (v + (q[k] - v) * u) | 0)},${a})`;
+      };
+      const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
+      const g = (x, y, s) => Math.sin(x * 0.011 + s) * Math.cos(y * 0.014 + s * 0.5) + 0.5 * Math.sin((x + y) * 0.007 + s * 2);
+
+      const canvases = [...sec.querySelectorAll('canvas.fig')];
+      const heatBlobs = (() => {
+        const r = rnd(19), arr = [];
+        for (let n = 0; n < 14; n++) arr.push([r() * 640, r() * 260, 32 + r() * 68, 0.45 + r() * 0.85, r() * 6.28]);
+        return arr;
+      })();
+      const heatSensors = (() => {
+        const r = rnd(42), arr = [];
+        for (let n = 0; n < 9; n++) arr.push([40 + r() * 560, 30 + r() * 200]);
+        return arr;
+      })();
+      const choroPts = (() => {
+        const r = rnd(7), arr = [];
+        for (let n = 0; n < 130; n++) arr.push([r() * 640, r() * 260]);
+        return arr;
+      })();
+
+      function drawLondonRescue(ctx, w, h, tSec) {
+        ctx.clearRect(0, 0, w, h);
+        ctx.fillStyle = '#F7F5F0';
+        ctx.fillRect(0, 0, w, h);
+        ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(w * 0.58, 16);
+        ctx.lineTo(w * 0.58, h - 16);
+        ctx.stroke();
+
+        const boroughs = [
+          { x: 42,  y: 36,  w: 62, h: 42, fill: 'rgba(14, 110, 120, 0.22)' },
+          { x: 108, y: 30,  w: 68, h: 48, fill: 'rgba(14, 110, 120, 0.48)' },
+          { x: 180, y: 36,  w: 72, h: 44, fill: 'rgba(14, 110, 120, 0.30)' },
+          { x: 256, y: 42,  w: 64, h: 40, fill: 'rgba(14, 110, 120, 0.18)' },
+          { x: 36,  y: 84,  w: 66, h: 46, fill: 'rgba(14, 110, 120, 0.35)' },
+          { x: 106, y: 82,  w: 70, h: 46, fill: 'rgba(14, 110, 120, 0.72)' },
+          { x: 180, y: 84,  w: 74, h: 44, fill: 'rgba(14, 110, 120, 0.55)' },
+          { x: 258, y: 86,  w: 66, h: 44, fill: 'rgba(14, 110, 120, 0.28)' },
+          { x: 48,  y: 144, w: 68, h: 46, fill: 'rgba(14, 110, 120, 0.25)' },
+          { x: 120, y: 142, w: 72, h: 50, fill: 'rgba(14, 110, 120, 0.62)' },
+          { x: 196, y: 144, w: 68, h: 46, fill: 'rgba(14, 110, 120, 0.40)' },
+          { x: 268, y: 146, w: 54, h: 42, fill: 'rgba(14, 110, 120, 0.20)' }
+        ];
+        boroughs.forEach(b => {
+          ctx.fillStyle = b.fill;
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.lineWidth = 1.5;
+          ctx.fillRect(b.x, b.y, b.w, b.h);
+          ctx.strokeRect(b.x, b.y, b.w, b.h);
+        });
+
+        ctx.strokeStyle = '#0E6E78';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(28, 136);
+        ctx.bezierCurveTo(110, 126, 175, 146, 332, 132);
+        ctx.stroke();
+
+        const pins = [
+          { x: 140, y: 104, r: 4.5 },
+          { x: 212, y: 102, r: 4.0 },
+          { x: 155, y: 166, r: 4.5 },
+          { x: 138, y: 54,  r: 3.5 },
+          { x: 228, y: 165, r: 3.5 }
+        ];
+        const pulse = 1 + 0.25 * Math.sin(tSec * 2.5);
+        pins.forEach(p => {
+          ctx.fillStyle = 'rgba(196, 85, 42, 0.22)';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 2.1 * pulse, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillStyle = '#C4552A';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        const rx = w * 0.61, rw = w * 0.35;
+        [0, 1].forEach(idx => {
+          const cx = rx + idx * (rw * 0.52), cw = rw * 0.48;
+          ctx.fillStyle = '#FFFFFF';
+          ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
+          ctx.fillRect(cx, 28, cw, 44);
+          ctx.strokeRect(cx, 28, cw, 44);
+          ctx.fillStyle = idx === 0 ? '#0E6E78' : '#C4552A';
+          ctx.fillRect(cx + 10, 38, cw * 0.45, 7);
+          ctx.fillStyle = 'rgba(20, 40, 45, 0.25)';
+          ctx.fillRect(cx + 10, 52, cw * 0.7, 5);
+        });
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = 'rgba(20, 40, 45, 0.12)';
+        ctx.fillRect(rx, 84, rw, 144);
+        ctx.strokeRect(rx, 84, rw, 144);
+
+        const bars = [
+          { label: 'Cats',     pct: 0.84, color: '#0E6E78' },
+          { label: 'Birds',    pct: 0.66, color: '#1F8A94' },
+          { label: 'Dogs',     pct: 0.52, color: '#C4552A' },
+          { label: 'Wildlife', pct: 0.38, color: '#4A6B70' }
+        ];
+        ctx.font = '600 11px system-ui, sans-serif';
+        bars.forEach((bar, i) => {
+          const by = 104 + i * 30;
+          ctx.fillStyle = '#233539';
+          ctx.fillText(bar.label, rx + 12, by + 9);
+          const trackX = rx + 68, trackW = rw - 82;
+          ctx.fillStyle = 'rgba(20, 40, 45, 0.08)';
+          ctx.fillRect(trackX, by, trackW, 10);
+          ctx.fillStyle = bar.color;
+          ctx.fillRect(trackX, by, trackW * bar.pct, 10);
+        });
+      }
+
+      function render(tSec) {
+        const w = 640, h = 260;
+        canvases.forEach(c => {
+          if (c.closest('.hidden')) return;
+          const x = c.getContext('2d');
+          if (!x) return;
+          const type = c.dataset.t;
+
+          if (type === 'london-rescue') {
+            drawLondonRescue(x, w, h, tSec);
+          } else if (type === 'choro') {
+            for (let j = 0; j < h / 16; j++) {
+              for (let i = 0; i < w / 16; i++) {
+                x.fillStyle = ramp((g(i * 21, j * 21, 3 + Math.sin(tSec * 0.5) * 0.2) + 1.5) / 3);
+                x.fillRect(i * 16, j * 16, 16, 16);
+              }
+            }
+            x.strokeStyle = 'rgba(255,255,255,0.28)';
+            x.lineWidth = 1;
+            for (let i = 0; i < w; i += 64) x.strokeRect(i, 0, 64, h);
+            const pulse = 2.1 + Math.sin(tSec * 2.5) * 0.55;
+            choroPts.forEach(([px, py]) => {
+              x.beginPath();
+              x.arc(px, py, pulse, 0, 6.283);
+              x.fillStyle = 'rgba(255,255,255,0.92)';
+              x.fill();
+            });
+            x.fillStyle = 'rgba(11,25,34,0.75)';
+            x.fillRect(10, h - 44, 146, 34);
+            for (let i = 0; i < 120; i++) {
+              x.fillStyle = ramp(i / 120);
+              x.fillRect(18 + i, h - 22, 1.2, 8);
+            }
+            x.fillStyle = '#fff';
+            x.font = '600 10px sans-serif';
+            x.fillText('lower burden', 18, h - 28);
+            x.fillText('higher', 106, h - 28);
+          } else if (type === 'detect') {
+            const r = rnd(7);
+            for (let j = 0; j < h / 6; j++) {
+              for (let i = 0; i < w / 6; i++) {
+                const b = (i * 6 % 48 < 24) ? 0 : 1;
+                x.fillStyle = `hsl(${92 + r() * 34},${48 + b * 12}%,${20 + b * 9 + r() * 10}%)`;
+                x.fillRect(i * 6, j * 6, 6, 6);
+              }
+            }
+            const scanX = ((tSec * 95) % (w + 40)) - 20;
+            x.strokeStyle = 'rgba(53, 208, 224, 0.35)';
+            x.lineWidth = 2;
+            x.beginPath();
+            x.moveTo(scanX, 0);
+            x.lineTo(scanX, h);
+            x.stroke();
+
+            const boxes = [
+              [70 + Math.sin(tSec * 1.4) * 5, 80, 72, 110, '#FF5A36', 'person 0.91'],
+              [260, 120 + Math.cos(tSec * 1.2) * 4, 122, 70, '#FFC233', 'cattle 0.87'],
+              [470 - Math.sin(tSec * 1.1) * 6, 60, 112, 62, '#35D0E0', 'vehicle 0.79']
+            ];
+            boxes.forEach(([a, b, bw, bh, col, label]) => {
+              x.fillStyle = 'rgba(15,15,15,0.6)';
+              x.beginPath();
+              x.ellipse(a + bw / 2, b + bh / 2, bw / 2.6, bh / 2.6, 0, 0, 6.283);
+              x.fill();
+              x.strokeStyle = col;
+              x.lineWidth = 2.5;
+              x.strokeRect(a, b, bw, bh);
+              x.font = '600 12px monospace';
+              const m = x.measureText(label).width + 10;
+              x.fillStyle = col;
+              x.fillRect(a, b - 19, m, 19);
+              x.fillStyle = '#10242B';
+              x.fillText(label, a + 5, b - 5);
+            });
+          } else if (type === 'heat') {
+            for (let j = 0; j < h / 8; j++) {
+              for (let i = 0; i < w / 8; i++) {
+                let v = 0;
+                const px = i * 8, py = j * 8;
+                for (let b = 0; b < heatBlobs.length; b++) {
+                  const [bx, by, s, k, ph] = heatBlobs[b];
+                  const modK = k * (0.85 + 0.18 * Math.sin(tSec * 1.5 + ph));
+                  const dx = px - bx, dy = py - by;
+                  v += modK * Math.exp(-(dx * dx + dy * dy) / (2 * s * s));
+                }
+                x.fillStyle = ramp(v * 0.85);
+                x.fillRect(px, py, 8, 8);
+              }
+            }
+            heatSensors.forEach(([sx, sy]) => {
+              x.beginPath();
+              x.arc(sx, sy, 6, 0, 6.283);
+              x.strokeStyle = '#fff';
+              x.lineWidth = 2;
+              x.stroke();
+              x.fillStyle = '#10242B';
+              x.beginPath();
+              x.arc(sx, sy, 2.5, 0, 6.283);
+              x.fill();
+            });
+          }
+        });
+      }
+
+      /* Filter buttons */
+      const filterBtns = [...sec.querySelectorAll('.filter-btn')];
+      const cards = [...sec.querySelectorAll('.project-card')];
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const f = btn.dataset.filter;
+          cards.forEach(card => {
+            const tags = (card.dataset.tags || '').split(' ');
+            const show = f === 'all' || tags.includes(f);
+            card.classList.toggle('hidden', !show);
+            if (show) card.classList.add('visible');
+          });
+          render(performance.now() * 0.001);
+        });
+      });
+
+      render(0);
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const tick = now => {
+          render(now * 0.001);
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      }
+    })();
+    </script>
   </section>
 
   <section id="publication" class="reveal">
