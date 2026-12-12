@@ -11,9 +11,3 @@ Interactive, responsive personal portfolio website built with semantic HTML5, mo
 ├── certificates/       # Local PDF certificates linked in Education & Training
 └── README.md
 ```
-
-## Deploying to GitHub Pages
-1. Create a new repository on GitHub (e.g., `Boss2021-eng.github.io` or `geospatial-portfolio`).
-2. Upload `index.html`, `README.md`, and the `assets/` and `certificates/` folders.
-3. Place your exported CV PDF at `assets/Damilola_Olatayo_CV.pdf` and your certificate PDFs inside `certificates/`.
-4. Go to **Settings → Pages**, select **Deploy from a branch** (`main` / `root`), and click **Save**.
